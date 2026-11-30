@@ -17,3 +17,23 @@ Content-Type: application/json
 {
   "path": "./temp"
 }
+
+###
+
+POST http://localhost:3000/google-drive/refresh-token
+Content-Type: application/json
+
+{}
+
+###
+
+POST http://localhost:3000/google-drive/refresh-token
+Content-Type: application/json
+
+{
+  "code": "paste-code-here"
+}
+
+###
+
+POST http://localhost:3000/google-drive/upload

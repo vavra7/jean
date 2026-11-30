@@ -3,7 +3,7 @@
   "dockerComposeFile": "docker-compose.yml",
   "service": "devcontainer",
   "workspaceFolder": "/workspace",
-  "forwardPorts": [5010, 5173],
+  "forwardPorts": [4096, 3000],
   "customizations": {
     "vscode": {
       "settings": {

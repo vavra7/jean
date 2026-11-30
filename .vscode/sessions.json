@@ -11,6 +11,14 @@
         "color": "terminal.ansiBrightYellow",
         "commands": []
       },
+      {
+        "name": "opencode",
+        "autoExecuteCommands": true,
+        "color": "terminal.ansiBlue",
+        "commands": [
+          "OPENCODE_PASSWORD=pass opencode serve --hostname 0.0.0.0 --port 4096"
+        ]
+      },
       [
         {
           "name": "api:dev",

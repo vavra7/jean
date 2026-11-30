@@ -8,4 +8,5 @@ services:
       - ..:/workspace:cached
     command: sleep infinity
     ports:
+      - 4096:4096
       - 3000:3000
