@@ -27,8 +27,8 @@
           "commands": [
             "cd ./apps/api",
             "clear",
-            "npm i",
-            "npm run dev"
+            "pnpm install",
+            "pnpm dev"
           ]
         },
         {
@@ -49,8 +49,8 @@
           "commands": [
             "cd ./apps/ui",
             "clear",
-            "npm i",
-            "npm run dev"
+            "pnpm install",
+            "pnpm dev"
           ]
         },
         {

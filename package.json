@@ -3,12 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "workspaces": ["apps/*"],
+  "packageManager": "pnpm@10.34.9",
   "scripts": {
-    "dev": "npm run dev -w @jean/api",
-    "dev:ui": "npm run dev -w @jean/ui",
-    "build": "npm run build -w @jean/api",
-    "build:ui": "npm run build -w @jean/ui",
-    "start": "npm run start -w @jean/api"
+    "dev": "pnpm --filter @jean/api dev",
+    "dev:ui": "pnpm --filter @jean/ui dev",
+    "build": "pnpm --filter @jean/api build",
+    "build:ui": "pnpm --filter @jean/ui build",
+    "start": "pnpm --filter @jean/api start"
   }
 }
