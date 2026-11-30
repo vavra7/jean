@@ -40,6 +40,28 @@
             "clear"
           ]
         }
+      ],
+      [
+        {
+          "name": "ui:dev",
+          "autoExecuteCommands": true,
+          "color": "terminal.ansiGreen",
+          "commands": [
+            "cd ./apps/ui",
+            "clear",
+            "npm i",
+            "npm run dev"
+          ]
+        },
+        {
+          "name": "ui",
+          "autoExecuteCommands": true,
+          "color": "terminal.ansiGreen",
+          "commands": [
+            "cd ./apps/ui",
+            "clear"
+          ]
+        }
       ]
     ]
   }

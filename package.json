@@ -6,7 +6,9 @@
   "workspaces": ["apps/*"],
   "scripts": {
     "dev": "npm run dev -w @jean/api",
+    "dev:ui": "npm run dev -w @jean/ui",
     "build": "npm run build -w @jean/api",
+    "build:ui": "npm run build -w @jean/ui",
     "start": "npm run start -w @jean/api"
   }
 }
