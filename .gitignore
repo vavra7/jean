@@ -1,8 +1,8 @@
 node_modules/
-.pnpm-store/
 dist/
 *.log
 .env
 .env.*
 .DS_Store
 !apps/api/.env.example
+.opencode/*-key

@@ -16,5 +16,17 @@
       "resource": "*.env.example",
       "effect": "allow"
     }
-  ]
+  ],
+  "providers": {
+    "nvidia": {
+      "settings": {
+        "apiKey": "{file:./.nvidia-key}"
+      }
+    },
+    "openrouter": {
+      "settings": {
+        "apiKey": "{file:./.openrouter-key}"
+      }
+    }
+  }
 }
