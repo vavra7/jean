@@ -1,5 +1,7 @@
 import './env.js'
 import Fastify from 'fastify'
+import multipart from '@fastify/multipart'
+import { registerAccountingRoutes } from './accounting/accountingController.js'
 import { graph } from './graph.js'
 import { renameReceipts } from './rename-receipts.js'
 import { uploadAsdfPdfToRoot } from './google-drive/file-upload.js'
@@ -10,7 +12,11 @@ import {
 
 const app = Fastify({ logger: true })
 
+await app.register(multipart)
+
 app.get('/hello', async () => ({ message: 'Hello, World!' }))
+
+registerAccountingRoutes(app)
 
 app.post<{ Body: { text: string } }>('/langgraph', async (request) =>
   graph.invoke({ text: request.body.text ?? '' }),
