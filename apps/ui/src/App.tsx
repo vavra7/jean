@@ -271,7 +271,7 @@ function App() {
               A shadcn component showcase
             </Badge>
             <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-              A quiet place to build something good.
+              A quiet place to build something excellent.
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
               Clean defaults, thoughtful details, and just enough structure to
