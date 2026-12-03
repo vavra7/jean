@@ -3,7 +3,6 @@ import Fastify from 'fastify'
 import multipart from '@fastify/multipart'
 import { accountingRoutes } from './accounting/accounting.routes.js'
 import { graph } from './graph.js'
-import { renameReceipts } from './rename-receipts.js'
 import { uploadAsdfPdfToRoot } from './google-drive/file-upload.js'
 import {
   getGoogleDriveAuthUrl,
@@ -20,10 +19,6 @@ app.get('/hello', async () => ({ message: 'Hello, World!' }))
 
 app.post<{ Body: { text: string } }>('/langgraph', async (request) =>
   graph.invoke({ text: request.body.text ?? '' }),
-)
-
-app.post<{ Body: { path: string } }>('/rename-receipts', async (request) =>
-  renameReceipts(request.body.path),
 )
 
 app.post<{ Body: { code?: string } }>(

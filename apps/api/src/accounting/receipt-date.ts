@@ -9,15 +9,13 @@ const State = Annotation.Root({
   date: Annotation<string | null>(),
 })
 
-const parse = async (state: typeof State.State) => {
+async function parse(state: typeof State.State) {
   const apiKey = process.env.NVIDIA_API_KEY
   if (!apiKey) throw new Error('NVIDIA_API_KEY is not set')
-
   const bytes = state.image.buffer.slice(
     state.image.byteOffset,
     state.image.byteOffset + state.image.byteLength,
   ) as ArrayBuffer
-
   const form = new FormData()
   form.append(
     'document',
@@ -31,7 +29,6 @@ const parse = async (state: typeof State.State) => {
       { type: 'application/json' },
     ),
   )
-
   const response = await fetch(PARSE_URL, {
     method: 'POST',
     headers: {
@@ -40,14 +37,11 @@ const parse = async (state: typeof State.State) => {
     },
     body: form,
   })
-
   if (!response.ok) {
     throw new Error(`Nemotron parse failed (${response.status}): ${await response.text()}`)
   }
-
   const result = (await response.json()) as { content?: string }
   const content = result.content ?? ''
-
   const iso = content.match(/\b(\d{4})-(\d{2})-(\d{2})\b/)
   const dmy = content.match(/\b(\d{1,2})[.,/-](\d{1,2})[.,/-](\d{4})\b/)
   const date =
@@ -55,7 +49,6 @@ const parse = async (state: typeof State.State) => {
     (dmy
       ? `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`
       : null)
-
   return { date }
 }
 
@@ -65,15 +58,15 @@ const graph = new StateGraph(State)
   .addEdge('parse', END)
   .compile()
 
-export const getReceiptDate = async (pdfPath: string): Promise<string | null> => {
+async function extract(pdfPath: string): Promise<string | null> {
   const document = await pdf(pdfPath, { format: 'jpeg', scale: 2 })
-
   try {
     const image = await document.getPage(1)
     const result = await graph.invoke({ image })
-
     return result.date
   } finally {
     await document.destroy()
   }
 }
+
+export const receiptDate = { extract }
