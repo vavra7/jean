@@ -1,5 +1,5 @@
 import { google } from 'googleapis'
-import '../env.js'
+import '../env'
 
 const requiredEnv = (name: string): string => {
   const value = process.env[name]
