@@ -1,31 +1,22 @@
-import './env'
+import './env.js'
 import Fastify from 'fastify'
 import multipart from '@fastify/multipart'
-import { accountingController } from './accounting/accounting.controller'
-import { gasReceiptService } from './accounting/accounting.service'
-import { CreateAccountingBodySchema } from './accounting/accounting.schema'
-import { graph } from './graph'
-import { renameReceipts } from './rename-receipts'
-import { uploadAsdfPdfToRoot } from './google-drive/file-upload'
+import { accountingRoutes } from './accounting/accounting.routes.js'
+import { graph } from './graph.js'
+import { renameReceipts } from './rename-receipts.js'
+import { uploadAsdfPdfToRoot } from './google-drive/file-upload.js'
 import {
   getGoogleDriveAuthUrl,
   getGoogleDriveRefreshToken,
-} from './google-drive/get-refresh-token'
+} from './google-drive/get-refresh-token.js'
 
 const app = Fastify({ logger: true })
 
-await app.register(multipart, {
-  attachFieldsToBody: 'keyValues',
-  onFile: gasReceiptService.saveGasFile,
-})
+await app.register(multipart)
+
+await app.register(accountingRoutes)
 
 app.get('/hello', async () => ({ message: 'Hello, World!' }))
-
-app.post('/accounting/gas', {
-  schema: {
-    body: CreateAccountingBodySchema,
-  },
-}, accountingController.uploadGasReceipts)
 
 app.post<{ Body: { text: string } }>('/langgraph', async (request) =>
   graph.invoke({ text: request.body.text ?? '' }),

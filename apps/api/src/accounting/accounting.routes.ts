@@ -1,17 +1,11 @@
 import { FastifyInstance } from "fastify"
-import { accountingController } from "./accounting.controller"
-import { CreateAccountingBodySchema } from "./accounting.schema"
+import { accountingController } from "./accounting.controller.js"
 
 export async function accountingRoutes(
   app: FastifyInstance
 ) {
   app.post(
     "/accounting/gas",
-    {
-      schema: {
-        body: CreateAccountingBodySchema,
-      },
-    },
     accountingController.uploadGasReceipts
   )
 }

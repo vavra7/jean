@@ -20,14 +20,20 @@ function availableName(name: string): string {
   return candidate
 }
 
-async function saveGasFile(file: MultipartFile): Promise<void> {
-  if (!file.filename) return
+async function uploadGasReceipts(
+  files: AsyncIterable<MultipartFile>,
+): Promise<string[]> {
   await mkdir(tempDir, { recursive: true })
-  const name = availableName(basename(file.filename))
-  await pipeline(file.file, createWriteStream(join(tempDir, name)))
-  file.value = name
+  const saved: string[] = []
+  for await (const file of files) {
+    if (!file.filename) continue
+    const name = availableName(basename(file.filename))
+    await pipeline(file.file, createWriteStream(join(tempDir, name)))
+    saved.push(name)
+  }
+  return saved
 }
 
-export const gasReceiptService = {
-  saveGasFile
+export const accountingService = {
+  uploadGasReceipts,
 }

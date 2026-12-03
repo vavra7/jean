@@ -2,7 +2,7 @@ import { createReadStream, existsSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { google } from 'googleapis'
-import '../env'
+import '../env.js'
 
 const requiredEnv = (name: string): string => {
   const value = process.env[name]

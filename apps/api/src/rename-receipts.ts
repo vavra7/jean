@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { readdir, rename } from 'node:fs/promises'
 import { basename, extname, join } from 'node:path'
-import { getReceiptDate } from './receipt-date'
+import { getReceiptDate } from './receipt-date.js'
 
 const availableName = (
   folderPath: string,

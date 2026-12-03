@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "default_agent": "plan",
   "permissions": [
     {
       "action": "read",
@@ -15,6 +16,11 @@
       "action": "read",
       "resource": "*.env.example",
       "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "apps/api/**",
+      "effect": "deny"
     }
   ],
   "providers": {
