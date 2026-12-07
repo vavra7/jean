@@ -1,5 +1,6 @@
 import { env } from './config/env.js'
 import Fastify from 'fastify'
+import cors from '@fastify/cors'
 import multipart from '@fastify/multipart'
 import { accountingRoutes } from './accounting/accounting.routes.js'
 import { graph } from './graph.js'
@@ -7,6 +8,8 @@ import { fileUploadService } from './google-drive/file-upload.js'
 import { googleDriveAuthService } from './google-drive/get-refresh-token.js'
 
 const app = Fastify({ logger: true })
+
+await app.register(cors, { origin: env.UI_ORIGIN })
 
 await app.register(multipart)
 

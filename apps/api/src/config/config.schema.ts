@@ -1,7 +1,8 @@
 import { z } from 'zod'
 
 const env = z.object({
-  PORT: z.coerce.number().int().min(1).max(65535).default(3000),
+  PORT: z.coerce.number().int().min(1).max(65535),
+  UI_ORIGIN: z.string().min(1),
   NVIDIA_API_KEY: z.string().min(1),
   GOOGLE_CLIENT_ID: z.string().min(1),
   GOOGLE_CLIENT_SECRET: z.string().min(1),
