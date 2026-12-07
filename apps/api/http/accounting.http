@@ -2,13 +2,18 @@ POST http://localhost:3000/accounting/gas
 Content-Type: multipart/form-data; boundary=WebAppBoundary
 
 --WebAppBoundary
-Content-Disposition: form-data; name="files"; filename="asdf.pdf"
+Content-Disposition: form-data; name="files"; filename="Receipt_2026-12-04_084026.pdf"
 Content-Type: application/pdf
 
-< ../temp/asdf.pdf
+< ../temp/Receipt_2026-12-04_084026.pdf
 --WebAppBoundary
-Content-Disposition: form-data; name="files"; filename="sdfg.pdf"
+Content-Disposition: form-data; name="files"; filename="Receipt_2026-12-04_084208.pdf"
 Content-Type: application/pdf
 
-< ../temp/sdfg.pdf
+< ../temp/Receipt_2026-12-04_084208.pdf
+--WebAppBoundary
+Content-Disposition: form-data; name="files"; filename="Receipt_2026-12-04_084325.pdf"
+Content-Type: application/pdf
+
+< ../temp/Receipt_2026-12-04_084325.pdf
 --WebAppBoundary--

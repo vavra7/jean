@@ -1,13 +1,10 @@
-import './env.js'
+import { env } from './config/env.js'
 import Fastify from 'fastify'
 import multipart from '@fastify/multipart'
 import { accountingRoutes } from './accounting/accounting.routes.js'
 import { graph } from './graph.js'
-import { uploadAsdfPdfToRoot } from './google-drive/file-upload.js'
-import {
-  getGoogleDriveAuthUrl,
-  getGoogleDriveRefreshToken,
-} from './google-drive/get-refresh-token.js'
+import { fileUploadService } from './google-drive/file-upload.js'
+import { googleDriveAuthService } from './google-drive/get-refresh-token.js'
 
 const app = Fastify({ logger: true })
 
@@ -25,20 +22,19 @@ app.post<{ Body: { code?: string } }>(
   '/google-drive/refresh-token',
   async (request) => {
     const code = request.body?.code?.trim()
-    if (!code) return { authUrl: getGoogleDriveAuthUrl() }
-
-    return { refreshToken: await getGoogleDriveRefreshToken(code) }
+    if (!code) return { authUrl: googleDriveAuthService.getGoogleDriveAuthUrl() }
+    return {
+      refreshToken: await googleDriveAuthService.getGoogleDriveRefreshToken(code),
+    }
   },
 )
 
 app.post('/google-drive/upload', async () => ({
-  id: await uploadAsdfPdfToRoot(),
+  id: await fileUploadService.uploadAsdfPdfToRoot(),
 }))
 
-const port = Number(process.env.PORT)
-
 try {
-  await app.listen({ port, host: '0.0.0.0' })
+  await app.listen({ port: env.PORT, host: '0.0.0.0' })
 } catch (err) {
   app.log.error(err)
   process.exit(1)

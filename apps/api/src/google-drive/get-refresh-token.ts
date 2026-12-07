@@ -1,38 +1,36 @@
 import { google } from 'googleapis'
-import '../env.js'
-
-const requiredEnv = (name: string): string => {
-  const value = process.env[name]
-  if (!value) throw new Error(`Missing env var: ${name}`)
-  return value
-}
+import { env } from '../config/env.js'
 
 const redirectUri = 'http://localhost'
 const scope = ['https://www.googleapis.com/auth/drive']
 
-const createAuthClient = () =>
-  new google.auth.OAuth2({
-    clientId: requiredEnv('GOOGLE_CLIENT_ID'),
-    clientSecret: requiredEnv('GOOGLE_CLIENT_SECRET'),
+function createAuthClient() {
+  return new google.auth.OAuth2({
+    clientId: env.GOOGLE_CLIENT_ID,
+    clientSecret: env.GOOGLE_CLIENT_SECRET,
     redirectUri,
   })
+}
 
-export const getGoogleDriveAuthUrl = (): string =>
-  createAuthClient().generateAuthUrl({
+function getGoogleDriveAuthUrl(): string {
+  return createAuthClient().generateAuthUrl({
     access_type: 'offline',
     prompt: 'consent',
     scope,
   })
+}
 
-export const getGoogleDriveRefreshToken = async (
-  code: string,
-): Promise<string> => {
+async function getGoogleDriveRefreshToken(code: string): Promise<string> {
   const { tokens } = await createAuthClient().getToken(code.trim())
   if (!tokens.refresh_token) {
     throw new Error(
       'No refresh token returned. Revoke app access at https://myaccount.google.com/permissions and retry.',
     )
   }
-
   return tokens.refresh_token
+}
+
+export const googleDriveAuthService = {
+  getGoogleDriveAuthUrl,
+  getGoogleDriveRefreshToken,
 }

@@ -1,5 +1,6 @@
 import { Annotation, END, START, StateGraph } from '@langchain/langgraph'
 import { pdf } from 'pdf-to-img'
+import { env } from '../config/env.js'
 
 const PARSE_URL =
   'https://ai.api.nvidia.com/v1/retrieval/nvidia/nemotron-3.5-parse/parse'
@@ -10,8 +11,6 @@ const State = Annotation.Root({
 })
 
 async function parse(state: typeof State.State) {
-  const apiKey = process.env.NVIDIA_API_KEY
-  if (!apiKey) throw new Error('NVIDIA_API_KEY is not set')
   const bytes = state.image.buffer.slice(
     state.image.byteOffset,
     state.image.byteOffset + state.image.byteLength,
@@ -32,7 +31,7 @@ async function parse(state: typeof State.State) {
   const response = await fetch(PARSE_URL, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${apiKey}`,
+      Authorization: `Bearer ${env.NVIDIA_API_KEY}`,
       Accept: 'application/json',
     },
     body: form,
