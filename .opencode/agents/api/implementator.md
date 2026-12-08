@@ -1,6 +1,6 @@
 ---
-description: Builds API code following project conventions
-mode: subagent
+description: Implements API features following project conventions
+mode: all
 permissions:
   - action: edit
     resource: "apps/api/**"

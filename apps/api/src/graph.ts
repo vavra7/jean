@@ -1,6 +1,6 @@
 import { Annotation, END, START, StateGraph } from '@langchain/langgraph'
 import { ChatOpenAI } from '@langchain/openai'
-import { env } from './config/env.js'
+import { config } from './config/index.js'
 
 const State = Annotation.Root({
   text: Annotation<string>(),
@@ -8,7 +8,7 @@ const State = Annotation.Root({
 
 async function llm(state: typeof State.State) {
   const model = new ChatOpenAI({
-    apiKey: env.NVIDIA_API_KEY,
+    apiKey: config.NVIDIA_API_KEY,
     model: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
     configuration: { baseURL: 'https://integrate.api.nvidia.com/v1' },
     temperature: 1,

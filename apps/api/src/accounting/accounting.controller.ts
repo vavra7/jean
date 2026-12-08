@@ -1,16 +1,20 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import { accountingService } from './accounting.service.js'
+import type { AccountingService } from './accounting.service.js'
 
-async function uploadGasReceipts(request: FastifyRequest, reply: FastifyReply) {
-  if (!request.isMultipart()) {
-    return reply
-      .code(400)
-      .send({ error: 'Expected multipart/form-data' })
+export class AccountingController {
+  private readonly accountingService: AccountingService
+
+  constructor({ accountingService }: { accountingService: AccountingService }) {
+    this.accountingService = accountingService
   }
-  const files = await accountingService.uploadGasReceipts(request.files())
-  return { files }
-}
 
-export const accountingController = {
-  uploadGasReceipts,
+  async uploadGasReceipts(request: FastifyRequest, reply: FastifyReply) {
+    if (!request.isMultipart()) {
+      return reply
+        .code(400)
+        .send({ error: 'Expected multipart/form-data' })
+    }
+    const files = await this.accountingService.uploadGasReceipts(request.files())
+    return { files }
+  }
 }

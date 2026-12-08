@@ -1,13 +1,13 @@
 import { google } from 'googleapis'
-import { env } from '../config/env.js'
+import { config } from '../config/index.js'
 
 const redirectUri = 'http://localhost'
 const scope = ['https://www.googleapis.com/auth/drive']
 
 function createAuthClient() {
   return new google.auth.OAuth2({
-    clientId: env.GOOGLE_CLIENT_ID,
-    clientSecret: env.GOOGLE_CLIENT_SECRET,
+    clientId: config.GOOGLE_CLIENT_ID,
+    clientSecret: config.GOOGLE_CLIENT_SECRET,
     redirectUri,
   })
 }

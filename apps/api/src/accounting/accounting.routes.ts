@@ -1,11 +1,7 @@
-import { FastifyInstance } from "fastify"
-import { accountingController } from "./accounting.controller.js"
+import type { FastifyInstance } from 'fastify'
 
-export async function accountingRoutes(
-  app: FastifyInstance
-) {
-  app.post(
-    "/accounting/gas",
-    accountingController.uploadGasReceipts
-  )
+export async function accountingRoutes(app: FastifyInstance) {
+  app.post('/accounting/gas', async (request, reply) => {
+    return request.diScope.resolve('accountingController').uploadGasReceipts(request, reply)
+  })
 }

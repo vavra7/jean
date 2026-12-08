@@ -2,7 +2,7 @@ import { createReadStream, existsSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { google } from 'googleapis'
-import { env } from '../config/env.js'
+import { config } from '../config/index.js'
 
 const filePath = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -12,12 +12,12 @@ const filePath = resolve(
 async function uploadAsdfPdfToRoot(): Promise<string> {
   if (!existsSync(filePath)) throw new Error(`File not found: ${filePath}`)
   const auth = new google.auth.OAuth2({
-    clientId: env.GOOGLE_CLIENT_ID,
-    clientSecret: env.GOOGLE_CLIENT_SECRET,
+    clientId: config.GOOGLE_CLIENT_ID,
+    clientSecret: config.GOOGLE_CLIENT_SECRET,
     redirectUri: 'http://localhost',
   })
   auth.setCredentials({
-    refresh_token: env.GOOGLE_REFRESH_TOKEN,
+    refresh_token: config.GOOGLE_REFRESH_TOKEN,
   })
   const drive = google.drive({ version: 'v3', auth })
   const { data } = await drive.files.create({
