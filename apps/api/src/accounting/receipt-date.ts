@@ -1,4 +1,5 @@
 import { Annotation, END, START, StateGraph } from '@langchain/langgraph'
+import { ChatOpenAI } from '@langchain/openai'
 import { pdf } from 'pdf-to-img'
 import { env } from '../config/env.js'
 
@@ -8,6 +9,7 @@ const PARSE_URL =
 const State = Annotation.Root({
   image: Annotation<Buffer>(),
   date: Annotation<string | null>(),
+  isGasReceipt: Annotation<boolean>(),
 })
 
 async function parse(state: typeof State.State) {
@@ -51,17 +53,61 @@ async function parse(state: typeof State.State) {
   return { date }
 }
 
+const model = new ChatOpenAI({
+  apiKey: env.NVIDIA_API_KEY,
+  model: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
+  configuration: { baseURL: 'https://integrate.api.nvidia.com/v1' },
+  temperature: 0,
+  maxTokens: 2048,
+  modelKwargs: { reasoning_effort: 'low' },
+})
+
+async function classify(state: typeof State.State) {
+  const image = `data:image/jpeg;base64,${state.image.toString('base64')}`
+  const response = await model.invoke([
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'text',
+          text: 'Is this document a gas/fuel receipt? Answer with a single word: yes or no.',
+        },
+        { type: 'image_url', image_url: { url: image } },
+      ],
+    },
+  ])
+  const content =
+    typeof response.content === 'string'
+      ? response.content
+      : response.content
+          .map((part) => (typeof part === 'string' ? part : part.text))
+          .join('')
+  return { isGasReceipt: /^[^a-z]*yes\b/i.test(content) }
+}
+
 const graph = new StateGraph(State)
   .addNode('parse', parse)
+  .addNode('classify', classify)
   .addEdge(START, 'parse')
-  .addEdge('parse', END)
+  .addEdge('parse', 'classify')
+  .addEdge('classify', END)
   .compile()
 
-async function extract(pdfPath: string): Promise<string | null> {
-  const document = await pdf(pdfPath, { format: 'jpeg', scale: 2 })
+async function extract(pdfPath: string): Promise<string> {
+  const document = await pdf(pdfPath, {
+    format: 'jpeg',
+    scale: 2,
+    docInitParams: { verbosity: 0 },
+  })
   try {
     const image = await document.getPage(1)
     const result = await graph.invoke({ image })
+    if (!result.isGasReceipt) {
+      throw new Error('Provided file is not a gas receipt')
+    }
+    if (!result.date) {
+      throw new Error('Unable to extract date from gas receipt')
+    }
     return result.date
   } finally {
     await document.destroy()
