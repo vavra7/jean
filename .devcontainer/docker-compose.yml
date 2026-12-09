@@ -1,4 +1,5 @@
 services:
+
   devcontainer:
     container_name: jean-devcontainer
     build:
@@ -10,3 +11,17 @@ services:
     ports:
       - 4096:4096
       - 3000:3000
+
+  mongo:
+    container_name: jean-mongo
+    image: mongo:8
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: pass
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - 27017:27017
+
+volumes:
+  mongo-data:
