@@ -8,3 +8,34 @@ Content-Type: application/json
   "properties": { "birthDate": "1980-01-01" },
   "aliases": ["J. Novák"]
 }
+
+###
+
+GET http://localhost:3000/entities
+
+###
+
+@id = 6b19508589b1b54324f2fa95
+
+GET http://localhost:3000/entities/{{id}}
+
+###
+
+@id = 6b19508589b1b54324f2fa95
+
+PUT http://localhost:3000/entities/{{id}}
+Content-Type: application/json
+
+{
+  "type": "Person",
+  "name": "Jan Novák",
+  "description": "Aktualizovany klient",
+  "properties": { "birthDate": "1980-01-01" },
+  "aliases": ["J. Novak"]
+}
+
+###
+
+@id = 6b19508589b1b54324f2fa95
+
+DELETE http://localhost:3000/entities/{{id}}

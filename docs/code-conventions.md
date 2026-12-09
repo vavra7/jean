@@ -5,3 +5,4 @@
 3. File names kebab-case. If file has a role, append after dot: `<name>.<role>.ts` (e.g. `tech-news.controller.ts`); role suffix optional — never force it.
 4. Folder names kebab-case.
 5. Exactly one blank line after the import block, between top-level declarations (classes, functions, constants, types), and between methods and distinct property sections; none at file start or between consecutive imports; never multiple consecutive blank lines.
+6. When defining routes, order CRUD handlers as: Create, Read, Update, Delete.
