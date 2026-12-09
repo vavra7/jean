@@ -10,4 +10,4 @@ permissions:
 Read `docs/code-conventions.md` and follow all numbered conventions.
 
 Do nothing that was not explicitly told to do.
-Do not test your changes in any way.
+At end of implementation, run `npm run lint`, then `npm run typecheck`; fix any findings.
