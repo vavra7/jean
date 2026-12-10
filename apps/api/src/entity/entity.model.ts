@@ -1,6 +1,11 @@
-import mongoose from "mongoose";
+import {
+  Schema,
+  model,
+  type HydratedDocument,
+  type InferSchemaType,
+} from "mongoose";
 
-const entitySchema = new mongoose.Schema(
+const entitySchema = new Schema(
   {
     type: {
       type: String,
@@ -21,14 +26,14 @@ const entitySchema = new mongoose.Schema(
     },
     name: { type: String, required: true, trim: true },
     description: { type: String, default: null },
-    properties: { type: mongoose.Schema.Types.Mixed, default: {} },
+    properties: { type: Schema.Types.Mixed, default: {} },
     aliases: [{ type: String, trim: true }],
   },
   { timestamps: true, collection: "entities" },
 );
 
-export type EntityDocument = mongoose.HydratedDocument<
-  mongoose.InferSchemaType<typeof entitySchema>
+export type EntityDocument = HydratedDocument<
+  InferSchemaType<typeof entitySchema>
 >;
 
-export const Entity = mongoose.model("Entity", entitySchema);
+export const EntityModel = model("Entity", entitySchema);

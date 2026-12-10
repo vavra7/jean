@@ -24,6 +24,11 @@
     }
   ],
   "providers": {
+    "ollama": {
+      "settings": {
+        "baseURL": "http://192.168.0.171:11434/v1"
+      }
+    },
     "nvidia": {
       "settings": {
         "apiKey": "{file:./.nvidia-key}"
