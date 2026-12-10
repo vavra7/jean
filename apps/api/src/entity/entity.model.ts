@@ -24,7 +24,10 @@ const entitySchema = new Schema<Entity>(
     description: { type: String, default: null },
     properties: { type: Schema.Types.Mixed, default: {} },
     aliases: [{ type: String, trim: true }],
-  },
+  } satisfies Record<
+    Exclude<keyof Entity, "id" | "createdAt" | "updatedAt">,
+    unknown
+  >,
   { timestamps: true, collection: "entities" },
 );
 
