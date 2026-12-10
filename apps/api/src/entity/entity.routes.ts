@@ -7,13 +7,22 @@ export async function entityRoutes(app: FastifyInstance): Promise<void> {
   app.get("/entities", async (request, reply) => {
     return request.diScope.resolve("entityController").list(request, reply)
   })
-  app.get("/entities/:id", async (request, reply) => {
-    return request.diScope.resolve("entityController").getById(request, reply)
-  })
-  app.put("/entities/:id", async (request, reply) => {
-    return request.diScope.resolve("entityController").update(request, reply)
-  })
-  app.delete("/entities/:id", async (request, reply) => {
-    return request.diScope.resolve("entityController").delete(request, reply)
-  })
+  app.get<{ Params: { id: string } }>(
+    "/entities/:id",
+    async (request, reply) => {
+      return request.diScope.resolve("entityController").getById(request, reply)
+    }
+  )
+  app.put<{ Params: { id: string } }>(
+    "/entities/:id",
+    async (request, reply) => {
+      return request.diScope.resolve("entityController").update(request, reply)
+    }
+  )
+  app.delete<{ Params: { id: string } }>(
+    "/entities/:id",
+    async (request, reply) => {
+      return request.diScope.resolve("entityController").delete(request, reply)
+    }
+  )
 }

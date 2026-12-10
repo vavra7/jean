@@ -1,5 +1,10 @@
 import type { EntityRepository } from "./entity.repository.js"
-import type { Entity, EntityCreate, EntityUpdate } from "./entity.types.js"
+import type {
+  Entity,
+  EntityCreate,
+  EntityDto,
+  EntityUpdate
+} from "./entity.types.js"
 
 export class EntityService {
   private readonly entityRepository: EntityRepository
@@ -8,23 +13,44 @@ export class EntityService {
     this.entityRepository = entityRepository
   }
 
-  public async create(data: EntityCreate): Promise<Entity> {
-    return this.entityRepository.create(data)
+  public async create(data: EntityCreate): Promise<EntityDto> {
+    const entity = await this.entityRepository.create(data)
+    return this.toDto(entity)
   }
 
-  public async findAll(): Promise<Entity[]> {
-    return this.entityRepository.findAll()
+  public async findAll(): Promise<EntityDto[]> {
+    const entities = await this.entityRepository.findAll()
+    return entities.map(entity => this.toDto(entity))
   }
 
-  public async findById(id: string): Promise<Entity | null> {
-    return this.entityRepository.findById(id)
+  public async findById(id: string): Promise<EntityDto | null> {
+    const entity = await this.entityRepository.findById(id)
+    return entity ? this.toDto(entity) : null
   }
 
-  public async update(id: string, data: EntityUpdate): Promise<Entity | null> {
-    return this.entityRepository.updateById(id, data)
+  public async update(
+    id: string,
+    data: EntityUpdate
+  ): Promise<EntityDto | null> {
+    const entity = await this.entityRepository.updateById(id, data)
+    return entity ? this.toDto(entity) : null
   }
 
-  public async delete(id: string): Promise<Entity | null> {
-    return this.entityRepository.deleteById(id)
+  public async delete(id: string): Promise<EntityDto | null> {
+    const entity = await this.entityRepository.deleteById(id)
+    return entity ? this.toDto(entity) : null
+  }
+
+  private toDto(entity: Entity): EntityDto {
+    return {
+      id: entity.id,
+      type: entity.type,
+      name: entity.name,
+      description: entity.description,
+      properties: entity.properties,
+      aliases: entity.aliases,
+      createdAt: entity.createdAt.toISOString(),
+      updatedAt: entity.updatedAt.toISOString()
+    }
   }
 }

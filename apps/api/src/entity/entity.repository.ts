@@ -48,9 +48,9 @@ export class EntityRepository {
       id: doc._id.toString(),
       type: doc.type,
       name: doc.name,
-      description: doc.description ?? null,
-      properties: (doc.properties as Record<string, unknown>) ?? {},
-      aliases: doc.aliases ?? [],
+      description: doc.description,
+      properties: doc.properties,
+      aliases: doc.aliases,
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt
     }
