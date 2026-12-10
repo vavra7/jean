@@ -11,4 +11,4 @@ const env = z.object({
   MONGO_URL: z.string().min(1),
 });
 
-export const configSchema = { env };
+export const configSchemas = { env };
