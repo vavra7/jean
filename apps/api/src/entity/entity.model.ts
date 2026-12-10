@@ -1,5 +1,5 @@
-import { model, Schema } from "mongoose";
-import type { Entity } from "./entity.types.js";
+import { model, Schema } from "mongoose"
+import type { Entity } from "./entity.types.js"
 
 const entitySchema = new Schema<Entity>(
   {
@@ -17,18 +17,18 @@ const entitySchema = new Schema<Entity>(
         "LegalMatter",
         "Document",
         "Project",
-        "Other",
-      ],
+        "Other"
+      ]
     },
     name: { type: String, required: true, trim: true },
     description: { type: String, default: null },
     properties: { type: Schema.Types.Mixed, default: {} },
-    aliases: [{ type: String, trim: true }],
+    aliases: [{ type: String, trim: true }]
   } satisfies Record<
     Exclude<keyof Entity, "id" | "createdAt" | "updatedAt">,
     unknown
   >,
-  { timestamps: true, collection: "entities" },
-);
+  { timestamps: true, collection: "entities" }
+)
 
-export const EntityModel = model("Entity", entitySchema);
+export const EntityModel = model("Entity", entitySchema)

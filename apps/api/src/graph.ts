@@ -1,10 +1,10 @@
-import { Annotation, END, START, StateGraph } from "@langchain/langgraph";
-import { ChatOpenAI } from "@langchain/openai";
-import { config } from "./config/index.js";
+import { Annotation, END, START, StateGraph } from "@langchain/langgraph"
+import { ChatOpenAI } from "@langchain/openai"
+import { config } from "./config/index.js"
 
 const State = Annotation.Root({
-  text: Annotation<string>(),
-});
+  text: Annotation<string>()
+})
 
 async function llm(state: typeof State.State): Promise<{ text: string }> {
   const model = new ChatOpenAI({
@@ -14,17 +14,17 @@ async function llm(state: typeof State.State): Promise<{ text: string }> {
     temperature: 1,
     topP: 0.95,
     maxTokens: 2048,
-    modelKwargs: { reasoning_effort: "low" },
-  });
-  const response = await model.invoke(state.text);
-  const content = response.content;
+    modelKwargs: { reasoning_effort: "low" }
+  })
+  const response = await model.invoke(state.text)
+  const content = response.content
   return {
-    text: typeof content === "string" ? content : JSON.stringify(content),
-  };
+    text: typeof content === "string" ? content : JSON.stringify(content)
+  }
 }
 
 export const graph = new StateGraph(State)
   .addNode("llm", llm)
   .addEdge(START, "llm")
   .addEdge("llm", END)
-  .compile();
+  .compile()

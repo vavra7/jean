@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod"
 
 const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535),
@@ -8,7 +8,7 @@ const envSchema = z.object({
   GOOGLE_CLIENT_SECRET: z.string().min(1),
   GOOGLE_REFRESH_TOKEN: z.string().min(1),
   GOOGLE_DRIVE_FOLDER_ID: z.string().min(1),
-  MONGO_URL: z.string().min(1),
-});
+  MONGO_URL: z.string().min(1)
+})
 
-export const configSchemas = { env: envSchema };
+export const configSchemas = { env: envSchema }
