@@ -1,19 +1,8 @@
 import { z } from "zod"
+import { EntityType } from "./entity.enums.js"
 
 const entityPayloadSchema = z.object({
-  type: z.enum([
-    "Person",
-    "Organization",
-    "Vehicle",
-    "Property",
-    "Contract",
-    "InsurancePolicy",
-    "PowerOfAttorney",
-    "LegalMatter",
-    "Document",
-    "Project",
-    "Other"
-  ]),
+  type: z.enum(EntityType),
   name: z.string().min(1).trim(),
   description: z.string().nullable().optional(),
   properties: z.record(z.string(), z.unknown()).optional(),

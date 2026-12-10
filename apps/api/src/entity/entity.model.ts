@@ -1,4 +1,5 @@
 import { model, Schema } from "mongoose"
+import { EntityType } from "./entity.enums.js"
 import type { Entity } from "./entity.types.js"
 
 const entitySchema = new Schema<Entity>(
@@ -6,19 +7,7 @@ const entitySchema = new Schema<Entity>(
     type: {
       type: String,
       required: true,
-      enum: [
-        "Person",
-        "Organization",
-        "Vehicle",
-        "Property",
-        "Contract",
-        "InsurancePolicy",
-        "PowerOfAttorney",
-        "LegalMatter",
-        "Document",
-        "Project",
-        "Other"
-      ]
+      enum: Object.values(EntityType)
     },
     name: { type: String, required: true, trim: true },
     description: { type: String, default: null },

@@ -1,15 +1,4 @@
-export type EntityType =
-  | "Person"
-  | "Organization"
-  | "Vehicle"
-  | "Property"
-  | "Contract"
-  | "InsurancePolicy"
-  | "PowerOfAttorney"
-  | "LegalMatter"
-  | "Document"
-  | "Project"
-  | "Other"
+import type { EntityType } from "./entity.enums.js"
 
 export interface EntityDto {
   id: string

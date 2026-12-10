@@ -2,7 +2,7 @@ POST http://localhost:3000/entities
 Content-Type: application/json
 
 {
-  "type": "Person",
+  "type": "PERSON",
   "name": "Jan Novák",
   "description": "Klient",
   "properties": { "birthDate": "1980-01-01" },
@@ -27,7 +27,7 @@ PUT http://localhost:3000/entities/{{id}}
 Content-Type: application/json
 
 {
-  "type": "Person",
+  "type": "PERSON",
   "name": "Jan Novák",
   "description": "Aktualizovany klient",
   "properties": { "birthDate": "1980-01-01" },

@@ -6,3 +6,4 @@
 4. Folder names kebab-case.
 5. Exactly one blank line after the import block, between top-level declarations (classes, functions, constants, types), and between methods and distinct property sections; none at file start or between consecutive imports; never multiple consecutive blank lines.
 6. When defining routes, order CRUD handlers as: Create, Read, Update, Delete.
+7. Never re-export imported symbols (e.g. `export type { X }` / `export { X }` after `import { X }`); import symbols where used.
