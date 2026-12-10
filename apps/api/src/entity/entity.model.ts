@@ -1,8 +1,8 @@
 import {
-  Schema,
-  model,
   type HydratedDocument,
   type InferSchemaType,
+  model,
+  Schema,
 } from "mongoose";
 
 const entitySchema = new Schema(
