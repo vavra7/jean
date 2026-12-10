@@ -1,11 +1,7 @@
-import {
-  type HydratedDocument,
-  type InferSchemaType,
-  model,
-  Schema,
-} from "mongoose";
+import { model, Schema } from "mongoose";
+import type { Entity } from "./entity.types.js";
 
-const entitySchema = new Schema(
+const entitySchema = new Schema<Entity>(
   {
     type: {
       type: String,
@@ -31,9 +27,5 @@ const entitySchema = new Schema(
   },
   { timestamps: true, collection: "entities" },
 );
-
-export type EntityDocument = HydratedDocument<
-  InferSchemaType<typeof entitySchema>
->;
 
 export const EntityModel = model("Entity", entitySchema);
