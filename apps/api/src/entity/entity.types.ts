@@ -37,9 +37,9 @@ export interface Entity {
 export interface EntityCreate {
   type: EntityType
   name: string
-  description?: string | null
-  properties?: Record<string, unknown>
-  aliases?: string[]
+  description: string | null
+  properties: Record<string, unknown>
+  aliases: string[]
 }
 
 export type EntityUpdate = EntityCreate

@@ -4,9 +4,9 @@ import { EntityType } from "./entity.enums.js"
 const entityCreateSchema = z.object({
   type: z.enum(EntityType),
   name: z.string().min(1).trim(),
-  description: z.string().nullable().optional(),
-  properties: z.record(z.string(), z.unknown()).optional(),
-  aliases: z.array(z.string().trim()).optional()
+  description: z.string().nullable(),
+  properties: z.record(z.string(), z.unknown()),
+  aliases: z.array(z.string().trim())
 })
 
 const entityIdParamsSchema = z.object({

@@ -64,7 +64,7 @@ app.get("/hello", async () => ({ message: "Hello, World!" }))
 app.post<{ Body: { text: string } }>("/langgraph", async request =>
   graph.invoke({ text: request.body.text ?? "" })
 )
-app.post<{ Body: { code?: string } }>(
+app.post<{ Body: { code: string | null } }>(
   "/google-drive/refresh-token",
   async request => {
     const code = request.body?.code?.trim()
