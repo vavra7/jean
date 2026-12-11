@@ -1,3 +1,4 @@
+### create
 POST http://localhost:3000/entities
 Content-Type: application/json
 
@@ -9,18 +10,15 @@ Content-Type: application/json
   "aliases": ["J. Novák"]
 }
 
-###
-
+### find all
 GET http://localhost:3000/entities
 
-###
-
+### find by id
 @id = 6b19508589b1b54324f2fa95
 
 GET http://localhost:3000/entities/{{id}}
 
-###
-
+### update by id 
 @id = 6b19508589b1b54324f2fa95
 
 PUT http://localhost:3000/entities/{{id}}
@@ -34,8 +32,7 @@ Content-Type: application/json
   "aliases": ["J. Novak"]
 }
 
-###
-
+### delete by id
 @id = 6b19508589b1b54324f2fa95
 
 DELETE http://localhost:3000/entities/{{id}}

@@ -1,6 +1,14 @@
 import type { FastifyReply, FastifyRequest } from "fastify"
-import { entitySchemas } from "./entity.schemas.js"
 import type { EntityService } from "./entity.service.js"
+import type { EntityCreateDto } from "./entity.types.js"
+
+type EntityParams = { id: string }
+type CreateRequest = FastifyRequest<{ Body: EntityCreateDto }>
+type IdRequest = FastifyRequest<{ Params: EntityParams }>
+type UpdateRequest = FastifyRequest<{
+  Params: EntityParams
+  Body: EntityCreateDto
+}>
 
 export class EntityController {
   private readonly entityService: EntityService
@@ -10,18 +18,14 @@ export class EntityController {
   }
 
   public async create(
-    request: FastifyRequest,
+    request: CreateRequest,
     reply: FastifyReply
   ): Promise<unknown> {
-    const parsed = entitySchemas.payload.safeParse(request.body)
-    if (!parsed.success) {
-      return reply.code(400).send({ error: "Invalid entity payload" })
-    }
-    const entity = await this.entityService.create(parsed.data)
+    const entity = await this.entityService.create(request.body)
     return reply.code(201).send(entity)
   }
 
-  public async list(
+  public async findAll(
     _request: FastifyRequest,
     reply: FastifyReply
   ): Promise<unknown> {
@@ -29,40 +33,36 @@ export class EntityController {
     return reply.code(200).send(entities)
   }
 
-  public async getById(
-    request: FastifyRequest<{ Params: { id: string } }>,
+  public async findById(
+    request: IdRequest,
     reply: FastifyReply
   ): Promise<unknown> {
-    const { id } = request.params
-    const entity = await this.entityService.findById(id)
+    const entity = await this.entityService.findById(request.params.id)
     if (!entity) {
       return reply.code(404).send({ error: "Entity not found" })
     }
     return reply.code(200).send(entity)
   }
 
-  public async update(
-    request: FastifyRequest<{ Params: { id: string } }>,
+  public async updateById(
+    request: UpdateRequest,
     reply: FastifyReply
   ): Promise<unknown> {
-    const { id } = request.params
-    const parsed = entitySchemas.payload.safeParse(request.body)
-    if (!parsed.success) {
-      return reply.code(400).send({ error: "Invalid entity payload" })
-    }
-    const entity = await this.entityService.update(id, parsed.data)
+    const entity = await this.entityService.updateById(
+      request.params.id,
+      request.body
+    )
     if (!entity) {
       return reply.code(404).send({ error: "Entity not found" })
     }
     return reply.code(200).send(entity)
   }
 
-  public async delete(
-    request: FastifyRequest<{ Params: { id: string } }>,
+  public async deleteById(
+    request: IdRequest,
     reply: FastifyReply
   ): Promise<unknown> {
-    const { id } = request.params
-    const entity = await this.entityService.delete(id)
+    const entity = await this.entityService.deleteById(request.params.id)
     if (!entity) {
       return reply.code(404).send({ error: "Entity not found" })
     }

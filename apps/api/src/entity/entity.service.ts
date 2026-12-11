@@ -28,7 +28,7 @@ export class EntityService {
     return entity ? this.toDto(entity) : null
   }
 
-  public async update(
+  public async updateById(
     id: string,
     data: EntityUpdate
   ): Promise<EntityDto | null> {
@@ -36,7 +36,7 @@ export class EntityService {
     return entity ? this.toDto(entity) : null
   }
 
-  public async delete(id: string): Promise<EntityDto | null> {
+  public async deleteById(id: string): Promise<EntityDto | null> {
     const entity = await this.entityRepository.deleteById(id)
     return entity ? this.toDto(entity) : null
   }

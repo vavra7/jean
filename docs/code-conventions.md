@@ -1,6 +1,6 @@
 # Code Conventions
 
-1. No comments.
+1. Never add comments unless they follow an already established convention or code example.
 2. No blank lines or spaces inside any function or method body.
 3. File names kebab-case. If file has a role, append after dot: `<name>.<role>.ts` (e.g. `tech-news.controller.ts`); role suffix optional — never force it.
 4. Folder names kebab-case.

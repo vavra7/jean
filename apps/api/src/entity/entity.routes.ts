@@ -1,28 +1,57 @@
+import type { ZodTypeProvider } from "@fastify/type-provider-zod"
 import type { FastifyInstance } from "fastify"
+import { entitySchemas } from "./entity.schemas.js"
 
 export async function entityRoutes(app: FastifyInstance): Promise<void> {
-  app.post("/entities", async (request, reply) => {
-    return request.diScope.resolve("entityController").create(request, reply)
+  const router = app.withTypeProvider<ZodTypeProvider>()
+  // create
+  router.route({
+    method: "POST",
+    url: "/entities",
+    schema: { body: entitySchemas.payload },
+    handler: async (request, reply) => {
+      return request.diScope.resolve("entityController").create(request, reply)
+    }
   })
-  app.get("/entities", async (request, reply) => {
-    return request.diScope.resolve("entityController").list(request, reply)
+  // findAll
+  router.route({
+    method: "GET",
+    url: "/entities",
+    handler: async (request, reply) => {
+      return request.diScope.resolve("entityController").findAll(request, reply)
+    }
   })
-  app.get<{ Params: { id: string } }>(
-    "/entities/:id",
-    async (request, reply) => {
-      return request.diScope.resolve("entityController").getById(request, reply)
+  // findById
+  router.route({
+    method: "GET",
+    url: "/entities/:id",
+    schema: { params: entitySchemas.idParams },
+    handler: async (request, reply) => {
+      return request.diScope
+        .resolve("entityController")
+        .findById(request, reply)
     }
-  )
-  app.put<{ Params: { id: string } }>(
-    "/entities/:id",
-    async (request, reply) => {
-      return request.diScope.resolve("entityController").update(request, reply)
+  })
+  // updateById
+  router.route({
+    method: "PUT",
+    url: "/entities/:id",
+    schema: { params: entitySchemas.idParams, body: entitySchemas.payload },
+    handler: async (request, reply) => {
+      return request.diScope
+        .resolve("entityController")
+        .updateById(request, reply)
     }
-  )
-  app.delete<{ Params: { id: string } }>(
-    "/entities/:id",
-    async (request, reply) => {
-      return request.diScope.resolve("entityController").delete(request, reply)
+  })
+  // deleteById
+  router.route({
+    method: "DELETE",
+    url: "/entities/:id",
+    schema: { params: entitySchemas.idParams },
+    handler: async (request, reply) => {
+      return request.diScope
+        .resolve("entityController")
+        .deleteById(request, reply)
     }
-  )
+  })
 }

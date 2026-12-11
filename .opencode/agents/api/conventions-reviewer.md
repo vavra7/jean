@@ -1,6 +1,6 @@
 ---
 description: Checks apps/api Git changes against documented code conventions
-mode: all
+mode: subagent
 ---
 
 # Responsibility

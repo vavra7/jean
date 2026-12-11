@@ -1,6 +1,11 @@
 import { fastifyAwilixPlugin } from "@fastify/awilix"
 import cors from "@fastify/cors"
 import multipart from "@fastify/multipart"
+import {
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider
+} from "@fastify/type-provider-zod"
 import Fastify from "fastify"
 import mongoose from "mongoose"
 import { accountingRoutes } from "./accounting/accounting.routes.js"
@@ -12,7 +17,33 @@ import { fileUploadService } from "./google-drive/file-upload.js"
 import { googleDriveAuthService } from "./google-drive/get-refresh-token.js"
 import { graph } from "./graph.js"
 
-const app = Fastify({ logger: true })
+const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
+
+app.setValidatorCompiler(validatorCompiler)
+app.setSerializerCompiler(serializerCompiler)
+app.setErrorHandler((err: unknown, _request, reply) => {
+  if (
+    typeof err === "object" &&
+    err !== null &&
+    "validation" in err &&
+    err.validation
+  ) {
+    return reply.code(400).send({ error: "Invalid request" })
+  }
+  if (typeof err === "object" && err !== null && "statusCode" in err) {
+    const statusCode = (err as { statusCode?: unknown }).statusCode
+    if (typeof statusCode === "number") {
+      const message =
+        "message" in err &&
+        typeof (err as { message?: unknown }).message === "string"
+          ? (err as { message: string }).message
+          : "Error"
+      return reply.code(statusCode).send({ error: message })
+    }
+  }
+  app.log.error(err)
+  return reply.code(500).send({ error: "Internal Server Error" })
+})
 
 await app.register(cors, { origin: config.UI_ORIGIN })
 await app.register(multipart)

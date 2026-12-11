@@ -9,4 +9,11 @@ const entityPayloadSchema = z.object({
   aliases: z.array(z.string().trim()).optional()
 })
 
-export const entitySchemas = { payload: entityPayloadSchema }
+const entityIdParamsSchema = z.object({
+  id: z.string().min(1)
+})
+
+export const entitySchemas = {
+  payload: entityPayloadSchema,
+  idParams: entityIdParamsSchema
+}
