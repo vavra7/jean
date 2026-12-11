@@ -1,7 +1,7 @@
 import { z } from "zod"
 import { EntityType } from "./entity.enums.js"
 
-const entityPayloadSchema = z.object({
+const entityCreateSchema = z.object({
   type: z.enum(EntityType),
   name: z.string().min(1).trim(),
   description: z.string().nullable().optional(),
@@ -13,7 +13,10 @@ const entityIdParamsSchema = z.object({
   id: z.string().min(1)
 })
 
+const entityUpdateSchema = entityCreateSchema
+
 export const entitySchemas = {
-  payload: entityPayloadSchema,
-  idParams: entityIdParamsSchema
+  create: entityCreateSchema,
+  idParams: entityIdParamsSchema,
+  update: entityUpdateSchema
 }

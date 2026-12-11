@@ -5,12 +5,12 @@ import type { Entity, EntityCreate, EntityUpdate } from "./entity.types.js"
 export class EntityRepository {
   public async create(data: EntityCreate): Promise<Entity> {
     const doc = await EntityModel.create(data)
-    return this.toDomain(doc)
+    return this.toDomainObj(doc)
   }
 
   public async findAll(): Promise<Entity[]> {
     const docs = await EntityModel.find().sort({ createdAt: -1 }).exec()
-    return docs.map(doc => this.toDomain(doc))
+    return docs.map(doc => this.toDomainObj(doc))
   }
 
   public async findById(id: string): Promise<Entity | null> {
@@ -18,7 +18,7 @@ export class EntityRepository {
     if (!doc) {
       return null
     }
-    return this.toDomain(doc)
+    return this.toDomainObj(doc)
   }
 
   public async updateById(
@@ -32,7 +32,7 @@ export class EntityRepository {
     if (!doc) {
       return null
     }
-    return this.toDomain(doc)
+    return this.toDomainObj(doc)
   }
 
   public async deleteById(id: string): Promise<Entity | null> {
@@ -40,10 +40,10 @@ export class EntityRepository {
     if (!doc) {
       return null
     }
-    return this.toDomain(doc)
+    return this.toDomainObj(doc)
   }
 
-  private toDomain(doc: HydratedDocument<Entity>): Entity {
+  private toDomainObj(doc: HydratedDocument<Entity>): Entity {
     return {
       id: doc._id.toString(),
       type: doc.type,
