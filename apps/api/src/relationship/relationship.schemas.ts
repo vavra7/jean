@@ -2,9 +2,9 @@ import { z } from "zod"
 import { RelationEnum } from "./relationship.enums.js"
 
 const relationshipCreateSchema = z.object({
-  from: z.string().min(1),
+  fromEntityId: z.string().min(1),
   relation: z.enum(RelationEnum),
-  to: z.string().min(1),
+  toEntityId: z.string().min(1),
   properties: z.record(z.string(), z.unknown())
 })
 

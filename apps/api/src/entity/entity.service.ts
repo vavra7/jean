@@ -41,16 +41,16 @@ export class EntityService {
     return entity ? this.toDto(entity) : null
   }
 
-  private toDto(entity: Entity): EntityDto {
+  private toDto(domainObj: Entity): EntityDto {
     return {
-      id: entity.id,
-      type: entity.type,
-      name: entity.name,
-      description: entity.description,
-      properties: entity.properties,
-      aliases: entity.aliases,
-      createdAt: entity.createdAt.toISOString(),
-      updatedAt: entity.updatedAt.toISOString()
+      id: domainObj.id,
+      type: domainObj.type,
+      name: domainObj.name,
+      description: domainObj.description,
+      properties: domainObj.properties,
+      aliases: domainObj.aliases,
+      createdAt: domainObj.createdAt.toISOString(),
+      updatedAt: domainObj.updatedAt.toISOString()
     }
   }
 }

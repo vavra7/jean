@@ -1,8 +1,7 @@
 import { model, Schema } from "mongoose"
 import { EntityType } from "./entity.enums.js"
-import type { Entity } from "./entity.types.js"
 
-const entitySchema = new Schema<Entity>(
+export const entitySchema = new Schema(
   {
     type: {
       type: String,
@@ -13,10 +12,7 @@ const entitySchema = new Schema<Entity>(
     description: { type: String, default: null },
     properties: { type: Schema.Types.Mixed, default: {} },
     aliases: [{ type: String, trim: true }]
-  } satisfies Record<
-    Exclude<keyof Entity, "id" | "createdAt" | "updatedAt">,
-    unknown
-  >,
+  },
   { timestamps: true, collection: "entities" }
 )
 

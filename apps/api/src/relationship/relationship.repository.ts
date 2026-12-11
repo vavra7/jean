@@ -1,7 +1,9 @@
+import type { HydratedDocument } from "mongoose"
 import { RelationshipModel } from "./relationship.model.js"
 import type {
   Relationship,
   RelationshipCreate,
+  RelationshipDoc,
   RelationshipUpdate
 } from "./relationship.types.js"
 
@@ -46,20 +48,12 @@ export class RelationshipRepository {
     return this.toDomainObj(doc)
   }
 
-  private toDomainObj(doc: {
-    _id: { toString(): string }
-    from: { toString(): string }
-    relation: Relationship["relation"]
-    to: { toString(): string }
-    properties: Relationship["properties"]
-    createdAt: Date
-    updatedAt: Date
-  }): Relationship {
+  private toDomainObj(doc: HydratedDocument<RelationshipDoc>): Relationship {
     return {
       id: doc._id.toString(),
-      from: doc.from.toString(),
+      fromEntityId: doc.fromEntityId.toString(),
       relation: doc.relation,
-      to: doc.to.toString(),
+      toEntityId: doc.toEntityId.toString(),
       properties: doc.properties,
       createdAt: doc.createdAt,
       updatedAt: doc.updatedAt

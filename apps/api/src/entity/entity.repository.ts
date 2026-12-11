@@ -1,6 +1,11 @@
-import { HydratedDocument } from "mongoose"
+import type { HydratedDocument } from "mongoose"
 import { EntityModel } from "./entity.model.js"
-import type { Entity, EntityCreate, EntityUpdate } from "./entity.types.js"
+import type {
+  Entity,
+  EntityCreate,
+  EntityDoc,
+  EntityUpdate
+} from "./entity.types.js"
 
 export class EntityRepository {
   public async create(data: EntityCreate): Promise<Entity> {
@@ -43,12 +48,12 @@ export class EntityRepository {
     return this.toDomainObj(doc)
   }
 
-  private toDomainObj(doc: HydratedDocument<Entity>): Entity {
+  private toDomainObj(doc: HydratedDocument<EntityDoc>): Entity {
     return {
       id: doc._id.toString(),
       type: doc.type,
       name: doc.name,
-      description: doc.description,
+      description: doc.description ?? null,
       properties: doc.properties,
       aliases: doc.aliases,
       createdAt: doc.createdAt,

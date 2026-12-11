@@ -45,15 +45,15 @@ export class RelationshipService {
     return relationship ? this.toDto(relationship) : null
   }
 
-  private toDto(relationship: Relationship): RelationshipDto {
+  private toDto(domainObj: Relationship): RelationshipDto {
     return {
-      id: relationship.id,
-      from: relationship.from,
-      relation: relationship.relation,
-      to: relationship.to,
-      properties: relationship.properties,
-      createdAt: relationship.createdAt.toISOString(),
-      updatedAt: relationship.updatedAt.toISOString()
+      id: domainObj.id,
+      fromEntityId: domainObj.fromEntityId,
+      relation: domainObj.relation,
+      toEntityId: domainObj.toEntityId,
+      properties: domainObj.properties,
+      createdAt: domainObj.createdAt.toISOString(),
+      updatedAt: domainObj.updatedAt.toISOString()
     }
   }
 }

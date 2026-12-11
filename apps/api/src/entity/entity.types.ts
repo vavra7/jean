@@ -1,5 +1,7 @@
+import type { InferSchemaType } from "mongoose"
 import type { z } from "zod"
 import type { EntityType } from "./entity.enums.js"
+import type { entitySchema } from "./entity.model.js"
 import { entitySchemas } from "./entity.schemas.js"
 
 // Data transfer objects
@@ -43,3 +45,7 @@ export interface EntityCreate {
 }
 
 export type EntityUpdate = EntityCreate
+
+// Mongoose document
+
+export type EntityDoc = InferSchemaType<typeof entitySchema>
