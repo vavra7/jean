@@ -1,3 +1,4 @@
+import mongoose from "mongoose"
 import { z } from "zod"
 import { EntityType } from "./entity.enums.js"
 
@@ -10,7 +11,9 @@ const entityCreateSchema = z.object({
 })
 
 const entityIdParamsSchema = z.object({
-  id: z.string().min(1)
+  id: z.string().refine(id => mongoose.isObjectIdOrHexString(id), {
+    message: "Invalid MongoDB ObjectId"
+  })
 })
 
 const entityUpdateSchema = entityCreateSchema
