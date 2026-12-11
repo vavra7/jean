@@ -35,7 +35,9 @@ export class EntityController {
   ): Promise<unknown> {
     const entity = await this.entityService.findById(request.params.id)
     if (!entity) {
-      return reply.code(404).send({ error: "Entity not found" })
+      return reply
+        .code(404)
+        .send({ error: `Entity with id ${request.params.id} not found` })
     }
     return reply.code(200).send(entity)
   }
@@ -49,7 +51,9 @@ export class EntityController {
       request.body
     )
     if (!entity) {
-      return reply.code(404).send({ error: "Entity not found" })
+      return reply
+        .code(404)
+        .send({ error: `Entity with id ${request.params.id} not found` })
     }
     return reply.code(200).send(entity)
   }
@@ -60,7 +64,9 @@ export class EntityController {
   ): Promise<unknown> {
     const entity = await this.entityService.deleteById(request.params.id)
     if (!entity) {
-      return reply.code(404).send({ error: "Entity not found" })
+      return reply
+        .code(404)
+        .send({ error: `Entity with id ${request.params.id} not found` })
     }
     return reply.code(204).send()
   }
