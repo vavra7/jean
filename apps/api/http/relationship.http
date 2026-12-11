@@ -1,0 +1,30 @@
+### create
+POST http://localhost:3000/relationships
+Content-Type: application/json
+
+{
+  "from": "6b1babc6c642c19d208567e7",
+  "relation": "RELATED_TO",
+  "to": "6b1babc6c642c19d208567e8",
+  "properties": { "note": "demo" }
+}
+
+### find all
+GET http://localhost:3000/relationships
+
+### find by id
+GET http://localhost:3000/relationships/id
+
+### update by id
+PUT http://localhost:3000/relationships/id
+Content-Type: application/json
+
+{
+  "from": "6b1babc6c642c19d208567e7",
+  "relation": "OWNS",
+  "to": "6b1babc6c642c19d208567e8",
+  "properties": { "note": "updated" }
+}
+
+### delete by id
+DELETE http://localhost:3000/relationships/id

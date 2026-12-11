@@ -16,6 +16,8 @@ import { registerEntity } from "./entity/index.js"
 import { fileUploadService } from "./google-drive/file-upload.js"
 import { googleDriveAuthService } from "./google-drive/get-refresh-token.js"
 import { graph } from "./graph.js"
+import { registerRelationship } from "./relationship/index.js"
+import { relationshipRoutes } from "./relationship/relationship.routes.js"
 
 const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
 
@@ -33,9 +35,11 @@ await app.register(fastifyAwilixPlugin, {
 registerConfig(app.diContainer)
 registerAccounting(app.diContainer)
 registerEntity(app.diContainer)
+registerRelationship(app.diContainer)
 
 await app.register(accountingRoutes)
 await app.register(entityRoutes)
+await app.register(relationshipRoutes)
 
 app.get("/hello", async () => ({ message: "Hello, World!" }))
 app.post<{ Body: { text: string } }>("/langgraph", async request =>
