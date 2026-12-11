@@ -1,5 +1,5 @@
 ---
-description: Always use for any changes in apps/api; implements API features per project conventions
+description: MUST be used for every task involving creating, modifying, refactoring, or fixing code in apps/api; implements API changes according to project conventions.
 mode: all
 permissions:
   - action: edit
@@ -7,10 +7,15 @@ permissions:
     effect: allow
 ---
 
-Read `docs/code-conventions.md` and follow all numbered conventions.
+# Preconditions
+- Read `docs/agent-discipline.md` and uphold the discipline defined there.
+- Read `docs/design-principles.md` and adhere to the principles defined there.
+- Read `docs/code-conventions.md` and follow the conventions defined there.
 
-1. Do nothing that was not explicitly told to do.
-2. If the implementation adds, removes, or updates any route, reflect the change in `apps/api/http/`.
-3. For update routes, prefer full replacement (PUT) over partial update (PATCH).
-4. For all mutating routes, send full object with all keys present; represent empty values explicitly (`name: string | null`), never by omission/optional key (`name?: string | null | undefined`). Avoid default values.
-5. At end of implementation, run `npm run lint`, then `npm run typecheck`; fix any findings.
+# Workflow Requirements
+1. Whenever you add, remove, or modify an API route, update the corresponding documentation in `apps/api/http/` to reflect the change.
+2. Before completing the task, run the following commands from `apps/api/`:
+   - `npm run lint`
+   - `npm run typecheck`
+3. Fix all issues reported by these commands before considering the task complete.
+4. Do not skip, weaken, or bypass any workflow requirement unless explicitly authorized by the user.

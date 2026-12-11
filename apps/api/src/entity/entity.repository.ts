@@ -26,6 +26,13 @@ export class EntityRepository {
     return this.toDomainObj(doc)
   }
 
+  public async findExistingIds(ids: string[]): Promise<string[]> {
+    const docs = await EntityModel.find({ _id: { $in: ids } })
+      .select("_id")
+      .exec()
+    return docs.map(doc => doc._id.toString())
+  }
+
   public async updateById(
     id: string,
     data: EntityUpdate

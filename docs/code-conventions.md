@@ -1,4 +1,4 @@
-# Code Conventions
+# Code conventions
 
 1. Never add comments unless they follow an already established convention or code example.
 2. No blank lines or spaces inside any function or method body.
