@@ -1,14 +1,10 @@
 import type { FastifyReply, FastifyRequest } from "fastify"
 import type { EntityService } from "./entity.service.js"
-import type { EntityCreateDto } from "./entity.types.js"
-
-type EntityParams = { id: string }
-type CreateRequest = FastifyRequest<{ Body: EntityCreateDto }>
-type IdRequest = FastifyRequest<{ Params: EntityParams }>
-type UpdateRequest = FastifyRequest<{
-  Params: EntityParams
-  Body: EntityCreateDto
-}>
+import type {
+  EntityCreateDto,
+  EntityIdParams,
+  EntityUpdateDto
+} from "./entity.types.js"
 
 export class EntityController {
   private readonly entityService: EntityService
@@ -18,7 +14,7 @@ export class EntityController {
   }
 
   public async create(
-    request: CreateRequest,
+    request: FastifyRequest<{ Body: EntityCreateDto }>,
     reply: FastifyReply
   ): Promise<unknown> {
     const entity = await this.entityService.create(request.body)
@@ -34,7 +30,7 @@ export class EntityController {
   }
 
   public async findById(
-    request: IdRequest,
+    request: FastifyRequest<{ Params: EntityIdParams }>,
     reply: FastifyReply
   ): Promise<unknown> {
     const entity = await this.entityService.findById(request.params.id)
@@ -45,7 +41,7 @@ export class EntityController {
   }
 
   public async updateById(
-    request: UpdateRequest,
+    request: FastifyRequest<{ Params: EntityIdParams; Body: EntityUpdateDto }>,
     reply: FastifyReply
   ): Promise<unknown> {
     const entity = await this.entityService.updateById(
@@ -59,7 +55,7 @@ export class EntityController {
   }
 
   public async deleteById(
-    request: IdRequest,
+    request: FastifyRequest<{ Params: EntityIdParams }>,
     reply: FastifyReply
   ): Promise<unknown> {
     const entity = await this.entityService.deleteById(request.params.id)

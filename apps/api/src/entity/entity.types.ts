@@ -1,4 +1,8 @@
+import type { z } from "zod"
 import type { EntityType } from "./entity.enums.js"
+import { entitySchemas } from "./entity.schemas.js"
+
+// Data transfer objects
 
 export interface EntityDto {
   id: string
@@ -11,15 +15,13 @@ export interface EntityDto {
   updatedAt: string
 }
 
-export interface EntityCreateDto {
-  type: EntityType
-  name: string
-  description?: string | null
-  properties?: Record<string, unknown>
-  aliases?: string[]
-}
+export type EntityCreateDto = z.infer<typeof entitySchemas.create>
 
-export type EntityUpdateDto = EntityCreateDto
+export type EntityIdParams = z.infer<typeof entitySchemas.idParams>
+
+export type EntityUpdateDto = z.infer<typeof entitySchemas.update>
+
+// Domain objects
 
 export interface Entity {
   id: string
