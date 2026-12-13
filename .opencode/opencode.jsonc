@@ -24,9 +24,17 @@
     }
   ],
   "providers": {
-    "ollama": {
+    "strata": {
+      "name": "Strata Local",
+      "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://192.168.0.171:11434/v1"
+        "baseURL": "http://192.168.0.171:8080/v1"
+      },
+      "models": {
+        "qwen4-35b": {
+          "name": "Qwen4 35B A3B IQ3 XXS",
+          "modelID": "qwen4-35b-a3b-gsq-rco-iq3_xxs"
+        }
       }
     },
     "nvidia": {
