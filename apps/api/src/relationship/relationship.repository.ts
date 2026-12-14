@@ -48,6 +48,12 @@ export class RelationshipRepository {
     return this.toDomainObj(doc)
   }
 
+  public async deleteByEntityId(entityId: string): Promise<void> {
+    await RelationshipModel.deleteMany({
+      $or: [{ fromEntityId: entityId }, { toEntityId: entityId }]
+    }).exec()
+  }
+
   private toDomainObj(doc: HydratedDocument<RelationshipDoc>): Relationship {
     return {
       id: doc._id.toString(),
