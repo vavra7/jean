@@ -18,6 +18,8 @@ import { googleDriveAuthService } from "./google-drive/get-refresh-token.js"
 import { graph } from "./graph.js"
 import { registerRelationship } from "./relationship/index.js"
 import { relationshipRoutes } from "./relationship/relationship.routes.js"
+import { registerToken } from "./token/index.js"
+import { tokenRoutes } from "./token/token.routes.js"
 
 const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
 
@@ -36,10 +38,12 @@ registerConfig(app.diContainer)
 registerAccounting(app.diContainer)
 registerEntity(app.diContainer)
 registerRelationship(app.diContainer)
+registerToken(app.diContainer)
 
 await app.register(accountingRoutes)
 await app.register(entityRoutes)
 await app.register(relationshipRoutes)
+await app.register(tokenRoutes)
 
 app.get("/hello", async () => ({ message: "Hello, World!" }))
 app.post<{ Body: { text: string } }>("/langgraph", async request =>

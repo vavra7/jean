@@ -1,0 +1,26 @@
+### create
+POST http://localhost:3000/tokens
+Content-Type: application/json
+
+{
+  "name": "google-refresh-token",
+  "value": "0123456789"
+}
+
+### find all
+GET http://localhost:3000/tokens
+
+### find by id
+GET http://localhost:3000/tokens/6b20058e6e7d069b35014615
+
+### update by id
+PUT http://localhost:3000/tokens/6b200703a9abdf081c4134cd
+Content-Type: application/json
+
+{
+  "name": "google-refresh-token",
+  "value": "9876543210"
+}
+
+### delete by id
+DELETE http://localhost:3000/tokens/6b20058e6e7d069b35014615
