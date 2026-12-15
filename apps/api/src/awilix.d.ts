@@ -1,15 +1,23 @@
-import type { AccountingController } from "./accounting/accounting.controller.js"
-import type { AccountingService } from "./accounting/accounting.service.js"
-import type { ReceiptDateService } from "./accounting/receipt-date.js"
-import type { EntityController } from "./entity/entity.controller.js"
-import type { EntityRepository } from "./entity/entity.repository.js"
-import type { EntityService } from "./entity/entity.service.js"
-import type { RelationshipController } from "./relationship/relationship.controller.js"
-import type { RelationshipRepository } from "./relationship/relationship.repository.js"
-import type { RelationshipService } from "./relationship/relationship.service.js"
-import type { TokenController } from "./token/token.controller.js"
-import type { TokenRepository } from "./token/token.repository.js"
-import type { TokenService } from "./token/token.service.js"
+import type {
+  AccountingController,
+  AccountingService,
+  ReceiptDateService
+} from "./accounting/index.js"
+import type {
+  EntityController,
+  EntityRepository,
+  EntityService
+} from "./entity/index.js"
+import type {
+  RelationshipController,
+  RelationshipRepository,
+  RelationshipService
+} from "./relationship/index.js"
+import type {
+  TokenController,
+  TokenRepository,
+  TokenService
+} from "./token/index.js"
 
 declare module "@fastify/awilix" {
   interface Cradle {

@@ -1,4 +1,4 @@
-import type { RelationshipService } from "../relationship/relationship.service.js"
+import type { RelationshipService } from "../relationship/index.js"
 import type { EntityRepository } from "./entity.repository.js"
 import type {
   Entity,

@@ -8,18 +8,19 @@ import {
 } from "@fastify/type-provider-zod"
 import Fastify from "fastify"
 import mongoose from "mongoose"
-import { accountingRoutes } from "./accounting/accounting.routes.js"
-import { registerAccounting } from "./accounting/index.js"
+import { accountingRoutes, registerAccounting } from "./accounting/index.js"
 import { config, registerConfig } from "./config/index.js"
-import { entityRoutes } from "./entity/entity.routes.js"
-import { registerEntity } from "./entity/index.js"
-import { fileUploadService } from "./google-drive/file-upload.js"
-import { googleDriveAuthService } from "./google-drive/get-refresh-token.js"
+import { entityRoutes, registerEntity } from "./entity/index.js"
+import {
+  fileUploadService,
+  googleDriveAuthService
+} from "./google-drive/index.js"
 import { graph } from "./graph.js"
-import { registerRelationship } from "./relationship/index.js"
-import { relationshipRoutes } from "./relationship/relationship.routes.js"
-import { registerToken } from "./token/index.js"
-import { tokenRoutes } from "./token/token.routes.js"
+import {
+  registerRelationship,
+  relationshipRoutes
+} from "./relationship/index.js"
+import { registerToken, tokenRoutes } from "./token/index.js"
 
 const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
 

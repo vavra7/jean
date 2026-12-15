@@ -1,8 +1,11 @@
 import { asClass, type AwilixContainer } from "awilix"
-import type { EntityService } from "../entity/entity.service.js"
+import type { EntityService } from "../entity/index.js"
 import { RelationshipController } from "./relationship.controller.js"
 import { RelationshipRepository } from "./relationship.repository.js"
 import { RelationshipService } from "./relationship.service.js"
+
+export { RelationshipController, RelationshipRepository, RelationshipService }
+export { relationshipRoutes } from "./relationship.routes.js"
 
 export function registerRelationship(container: AwilixContainer): void {
   container.register({
