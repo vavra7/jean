@@ -73,11 +73,11 @@ export class TokenService {
   private encrypt(plaintext: string): string {
     const iv = randomBytes(12)
     const cipher = createCipheriv("aes-256-gcm", this.encryptionKey, iv)
-    const ciphertext = Buffer.concat([
+    const cipherText = Buffer.concat([
       cipher.update(plaintext, "utf8"),
       cipher.final()
     ])
-    return Buffer.concat([iv, cipher.getAuthTag(), ciphertext]).toString(
+    return Buffer.concat([iv, cipher.getAuthTag(), cipherText]).toString(
       "base64"
     )
   }
@@ -86,11 +86,11 @@ export class TokenService {
     const data = Buffer.from(payload, "base64")
     const iv = data.subarray(0, 12)
     const tag = data.subarray(12, 28)
-    const ciphertext = data.subarray(28)
+    const cipherText = data.subarray(28)
     const decipher = createDecipheriv("aes-256-gcm", this.encryptionKey, iv)
     decipher.setAuthTag(tag)
     const plaintext = Buffer.concat([
-      decipher.update(ciphertext),
+      decipher.update(cipherText),
       decipher.final()
     ])
     return plaintext.toString("utf8")
