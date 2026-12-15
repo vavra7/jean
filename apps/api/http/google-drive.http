@@ -2,11 +2,11 @@
 GET http://localhost:3000/google-drive/auth-url
 
 ### exchange code
-POST http://localhost:3000/google-drive/auth/callback
+POST http://localhost:3000/google-drive/auth-callback
 Content-Type: application/json
 
 {
-  "code": "4/0TokenExample"
+  "code": "4/0Abco6Uli-ClQfbPwR8AP9cEDQScS1Pnj--PgSTrGxBPhsIsGiT2BLb0XfPsa8CYLS8PVaQ"
 }
 
 ### status

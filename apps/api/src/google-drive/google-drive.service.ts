@@ -58,7 +58,7 @@ export class GoogleDriveService {
     )
     if (!refreshToken) {
       throw new Error(
-        "No google token stored. Authorize first via /google-drive/auth-url and /google-drive/auth/callback."
+        "No google token stored. Authorize first via /google-drive/auth-url and /google-drive/auth-callback."
       )
     }
     return this.googleDriveClient.uploadFile(

@@ -16,7 +16,7 @@ export async function googleDriveRoutes(app: FastifyInstance): Promise<void> {
   // handleCallback
   router.route({
     method: "POST",
-    url: "/google-drive/auth/callback",
+    url: "/google-drive/auth-callback",
     schema: { body: googleDriveSchemas.authCallbackBody },
     handler: (request, reply) =>
       request.diScope
