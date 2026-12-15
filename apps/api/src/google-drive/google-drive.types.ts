@@ -3,7 +3,7 @@ import { googleDriveSchemas } from "./google-drive.schemas.js"
 
 // Data transfer objects
 
-export type GoogleDriveAuthCallbackDto = z.infer<
+export type GoogleDriveAuthCallbackBodyDto = z.infer<
   typeof googleDriveSchemas.authCallbackBody
 >
 

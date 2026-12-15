@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify"
 import type { GoogleDriveService } from "./google-drive.service.js"
-import type { GoogleDriveAuthCallbackDto } from "./google-drive.types.js"
+import type { GoogleDriveAuthCallbackBodyDto } from "./google-drive.types.js"
 
 export class GoogleDriveController {
   private readonly googleDriveService: GoogleDriveService
@@ -21,7 +21,7 @@ export class GoogleDriveController {
   }
 
   public async handleCallback(
-    request: FastifyRequest<{ Body: GoogleDriveAuthCallbackDto }>,
+    request: FastifyRequest<{ Body: GoogleDriveAuthCallbackBodyDto }>,
     reply: FastifyReply
   ): Promise<unknown> {
     await this.googleDriveService.exchangeCode(request.body.code)
