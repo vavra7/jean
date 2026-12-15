@@ -11,10 +11,6 @@ import mongoose from "mongoose"
 import { accountingRoutes, registerAccounting } from "./accounting/index.js"
 import { config, registerConfig } from "./config/index.js"
 import { entityRoutes, registerEntity } from "./entity/index.js"
-import {
-  fileUploadService,
-  googleDriveAuthService
-} from "./google-drive/index.js"
 import { graph } from "./graph.js"
 import {
   registerRelationship,
@@ -50,21 +46,6 @@ app.get("/hello", async () => ({ message: "Hello, World!" }))
 app.post<{ Body: { text: string } }>("/langgraph", async request =>
   graph.invoke({ text: request.body.text ?? "" })
 )
-app.post<{ Body: { code: string | null } }>(
-  "/google-drive/refresh-token",
-  async request => {
-    const code = request.body?.code?.trim()
-    if (!code)
-      return { authUrl: googleDriveAuthService.getGoogleDriveAuthUrl() }
-    return {
-      refreshToken:
-        await googleDriveAuthService.getGoogleDriveRefreshToken(code)
-    }
-  }
-)
-app.post("/google-drive/upload", async () => ({
-  id: await fileUploadService.uploadAsdfPdfToRoot()
-}))
 
 try {
   await mongoose.connect(config.MONGO_URL)

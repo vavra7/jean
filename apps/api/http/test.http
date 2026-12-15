@@ -8,25 +8,3 @@ Content-Type: application/json
 {
   "text": "Are you censored?"
 }
-
-###
-
-POST http://localhost:3000/google-drive/refresh-token
-Content-Type: application/json
-
-{
-  "code": null
-}
-
-###
-
-POST http://localhost:3000/google-drive/refresh-token
-Content-Type: application/json
-
-{
-  "code": "paste-code-here"
-}
-
-###
-
-POST http://localhost:3000/google-drive/upload
