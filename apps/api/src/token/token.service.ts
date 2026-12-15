@@ -57,6 +57,21 @@ export class TokenService {
     return token ? this.toDto(token) : null
   }
 
+  /** @internal */
+  public async getSecretByName(name: string): Promise<string | null> {
+    const token = await this.tokenRepository.findByName(name)
+    return token ? this.decrypt(token.value) : null
+  }
+
+  /** @internal */
+  public async upsert(data: TokenUpdate): Promise<Token> {
+    const token = await this.tokenRepository.upsert({
+      ...data,
+      value: this.encrypt(data.value)
+    })
+    return token
+  }
+
   private toDto(domainObj: Token): TokenDto {
     const value = this.decrypt(domainObj.value)
     const mask =

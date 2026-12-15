@@ -26,6 +26,14 @@ export class TokenRepository {
     return this.toDomainObj(doc)
   }
 
+  public async findByName(name: string): Promise<Token | null> {
+    const doc = await TokenModel.findOne({ name }).exec()
+    if (!doc) {
+      return null
+    }
+    return this.toDomainObj(doc)
+  }
+
   public async updateById(
     id: string,
     data: TokenUpdate
@@ -37,6 +45,15 @@ export class TokenRepository {
     if (!doc) {
       return null
     }
+    return this.toDomainObj(doc)
+  }
+
+  public async upsert(data: TokenUpdate): Promise<Token> {
+    const doc = await TokenModel.findOneAndUpdate({ name: data.name }, data, {
+      upsert: true,
+      new: true,
+      runValidators: true
+    }).exec()
     return this.toDomainObj(doc)
   }
 
