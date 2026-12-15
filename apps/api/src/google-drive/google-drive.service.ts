@@ -27,7 +27,7 @@ export class GoogleDriveService {
     return { authUrl: this.googleDriveClient.getAuthUrl() }
   }
 
-  public async exchangeCode(code: string): Promise<void> {
+  public async handleCallback(code: string): Promise<void> {
     const credentials = await this.googleDriveClient.exchangeCode(code)
     if (!credentials.refresh_token) {
       throw new Error("No refresh token returned. Please retry authorization.")
@@ -38,7 +38,7 @@ export class GoogleDriveService {
     })
   }
 
-  public async isConnected(): Promise<GoogleDriveStatusDto> {
+  public async getStatus(): Promise<GoogleDriveStatusDto> {
     const refreshToken = await this.tokenService.getSecretByName(
       "google-refresh-token"
     )

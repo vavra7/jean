@@ -25,7 +25,7 @@ export class GoogleDriveController {
     request: FastifyRequest<{ Body: GoogleDriveAuthCallbackBodyDto }>,
     reply: FastifyReply
   ): Promise<unknown> {
-    await this.googleDriveService.exchangeCode(request.body.code)
+    await this.googleDriveService.handleCallback(request.body.code)
     return reply.code(204).send()
   }
 
@@ -33,7 +33,7 @@ export class GoogleDriveController {
     _request: FastifyRequest,
     reply: FastifyReply
   ): Promise<unknown> {
-    const payload = await this.googleDriveService.isConnected()
+    const payload = await this.googleDriveService.getStatus()
     return reply.code(200).send(payload)
   }
 }

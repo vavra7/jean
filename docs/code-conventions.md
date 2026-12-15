@@ -12,3 +12,4 @@
    - Response DTO: unsuffixed `<Name>Dto` — the plain DTO name is reserved for the response.
    - Request DTO: suffix by operation or role (`Create`, `Update`, `Body`); never reuse the response's plain name.
    - Route params: `<Name>Params`.
+9. Name the service method the same as the controller method that calls it.
