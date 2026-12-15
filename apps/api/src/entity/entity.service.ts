@@ -1,4 +1,4 @@
-import type { RelationshipRepository } from "../relationship/relationship.repository.js"
+import type { RelationshipService } from "../relationship/relationship.service.js"
 import type { EntityRepository } from "./entity.repository.js"
 import type {
   Entity,
@@ -9,17 +9,17 @@ import type {
 
 export class EntityService {
   private readonly entityRepository: EntityRepository
-  private readonly relationshipRepository: RelationshipRepository
+  private readonly relationshipService: RelationshipService
 
   constructor({
     entityRepository,
-    relationshipRepository
+    relationshipService
   }: {
     entityRepository: EntityRepository
-    relationshipRepository: RelationshipRepository
+    relationshipService: RelationshipService
   }) {
     this.entityRepository = entityRepository
-    this.relationshipRepository = relationshipRepository
+    this.relationshipService = relationshipService
   }
 
   public async create(data: EntityCreate): Promise<EntityDto> {
@@ -37,6 +37,10 @@ export class EntityService {
     return entity ? this.toDto(entity) : null
   }
 
+  public async findByIdsInter(ids: string[]): Promise<Entity[]> {
+    return this.entityRepository.findByIds(ids)
+  }
+
   public async updateById(
     id: string,
     data: EntityUpdate
@@ -46,7 +50,7 @@ export class EntityService {
   }
 
   public async deleteById(id: string): Promise<EntityDto | null> {
-    await this.relationshipRepository.deleteByEntityId(id)
+    await this.relationshipService.deleteByEntityInter(id)
     const entity = await this.entityRepository.deleteById(id)
     return entity ? this.toDto(entity) : null
   }

@@ -48,7 +48,7 @@ export class RelationshipRepository {
     return this.toDomainObj(doc)
   }
 
-  public async deleteByEntityId(entityId: string): Promise<void> {
+  public async deleteByEntity(entityId: string): Promise<void> {
     await RelationshipModel.deleteMany({
       $or: [{ fromEntityId: entityId }, { toEntityId: entityId }]
     }).exec()

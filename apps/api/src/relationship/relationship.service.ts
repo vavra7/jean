@@ -1,4 +1,4 @@
-import type { EntityRepository } from "../entity/entity.repository.js"
+import type { EntityService } from "../entity/entity.service.js"
 import type { RelationshipRepository } from "./relationship.repository.js"
 import type {
   Relationship,
@@ -8,17 +8,17 @@ import type {
 } from "./relationship.types.js"
 
 export class RelationshipService {
-  private readonly entityRepository: EntityRepository
+  private readonly entityService: EntityService
   private readonly relationshipRepository: RelationshipRepository
 
   constructor({
-    entityRepository,
+    entityService,
     relationshipRepository
   }: {
-    entityRepository: EntityRepository
+    entityService: EntityService
     relationshipRepository: RelationshipRepository
   }) {
-    this.entityRepository = entityRepository
+    this.entityService = entityService
     this.relationshipRepository = relationshipRepository
   }
 
@@ -27,7 +27,8 @@ export class RelationshipService {
       throw new Error("fromEntityId and toEntityId must differ")
     }
     const ids = [data.fromEntityId, data.toEntityId]
-    const existingIds = await this.entityRepository.findExistingIds(ids)
+    const entities = await this.entityService.findByIdsInter(ids)
+    const existingIds = entities.map(entity => entity.id)
     const missingIds = ids.filter(id => !existingIds.includes(id))
     if (missingIds.length > 0) {
       throw new Error(`Entities not found: ${missingIds.join(", ")}`)
@@ -54,7 +55,8 @@ export class RelationshipService {
       throw new Error("fromEntityId and toEntityId must differ")
     }
     const ids = [data.fromEntityId, data.toEntityId]
-    const existingIds = await this.entityRepository.findExistingIds(ids)
+    const entities = await this.entityService.findByIdsInter(ids)
+    const existingIds = entities.map(entity => entity.id)
     const missingIds = ids.filter(id => !existingIds.includes(id))
     if (missingIds.length > 0) {
       throw new Error(`Entities not found: ${missingIds.join(", ")}`)
@@ -66,6 +68,10 @@ export class RelationshipService {
   public async deleteById(id: string): Promise<RelationshipDto | null> {
     const relationship = await this.relationshipRepository.deleteById(id)
     return relationship ? this.toDto(relationship) : null
+  }
+
+  public async deleteByEntityInter(entityId: string): Promise<void> {
+    await this.relationshipRepository.deleteByEntity(entityId)
   }
 
   private toDto(domainObj: Relationship): RelationshipDto {
