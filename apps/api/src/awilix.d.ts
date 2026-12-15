@@ -9,6 +9,11 @@ import type {
   EntityService
 } from "./entity/index.js"
 import type {
+  GoogleDriveClient,
+  GoogleDriveController,
+  GoogleDriveService
+} from "./google-drive/index.js"
+import type {
   RelationshipController,
   RelationshipRepository,
   RelationshipService
@@ -29,6 +34,10 @@ declare module "@fastify/awilix" {
     entityController: EntityController
     entityRepository: EntityRepository
     entityService: EntityService
+    // google-drive
+    googleDriveClient: GoogleDriveClient
+    googleDriveController: GoogleDriveController
+    googleDriveService: GoogleDriveService
     // relationship
     relationshipController: RelationshipController
     relationshipRepository: RelationshipRepository
