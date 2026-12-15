@@ -6,3 +6,11 @@ import { googleDriveSchemas } from "./google-drive.schemas.js"
 export type GoogleDriveAuthCallbackDto = z.infer<
   typeof googleDriveSchemas.authCallbackBody
 >
+
+export interface GoogleDriveAuthUrlDto {
+  authUrl: string
+}
+
+export interface GoogleDriveStatusDto {
+  connected: boolean
+}

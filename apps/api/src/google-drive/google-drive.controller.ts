@@ -13,29 +13,25 @@ export class GoogleDriveController {
     this.googleDriveService = googleDriveService
   }
 
-  public async authUrl(
+  public async getAuthUrl(
     _request: FastifyRequest,
     reply: FastifyReply
   ): Promise<unknown> {
-    return reply.code(200).send({
-      authUrl: this.googleDriveService.getAuthUrl()
-    })
+    return reply.code(200).send(this.googleDriveService.getAuthUrl())
   }
 
-  public async callback(
+  public async handleCallback(
     request: FastifyRequest<{ Body: GoogleDriveAuthCallbackDto }>,
     reply: FastifyReply
   ): Promise<unknown> {
     await this.googleDriveService.exchangeCode(request.body.code)
-    return reply.code(200).send({ success: true })
+    return reply.code(204).send()
   }
 
-  public async status(
+  public async getStatus(
     _request: FastifyRequest,
     reply: FastifyReply
   ): Promise<unknown> {
-    return reply.code(200).send({
-      connected: await this.googleDriveService.isConnected()
-    })
+    return reply.code(200).send(await this.googleDriveService.isConnected())
   }
 }

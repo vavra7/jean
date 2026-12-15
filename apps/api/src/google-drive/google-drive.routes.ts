@@ -9,7 +9,9 @@ export async function googleDriveRoutes(app: FastifyInstance): Promise<void> {
     method: "GET",
     url: "/google-drive/auth-url",
     handler: (request, reply) =>
-      request.diScope.resolve("googleDriveController").authUrl(request, reply)
+      request.diScope
+        .resolve("googleDriveController")
+        .getAuthUrl(request, reply)
   })
   // callback
   router.route({
@@ -17,13 +19,15 @@ export async function googleDriveRoutes(app: FastifyInstance): Promise<void> {
     url: "/google-drive/auth/callback",
     schema: { body: googleDriveSchemas.authCallbackBody },
     handler: (request, reply) =>
-      request.diScope.resolve("googleDriveController").callback(request, reply)
+      request.diScope
+        .resolve("googleDriveController")
+        .handleCallback(request, reply)
   })
   // status
   router.route({
     method: "GET",
     url: "/google-drive/status",
     handler: (request, reply) =>
-      request.diScope.resolve("googleDriveController").status(request, reply)
+      request.diScope.resolve("googleDriveController").getStatus(request, reply)
   })
 }
