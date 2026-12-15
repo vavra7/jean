@@ -37,10 +37,6 @@ export class EntityService {
     return entity ? this.toDto(entity) : null
   }
 
-  public async findByIdsInter(ids: string[]): Promise<Entity[]> {
-    return this.entityRepository.findByIds(ids)
-  }
-
   public async updateById(
     id: string,
     data: EntityUpdate
@@ -50,9 +46,14 @@ export class EntityService {
   }
 
   public async deleteById(id: string): Promise<EntityDto | null> {
-    await this.relationshipService.deleteByEntityInter(id)
+    await this.relationshipService.deleteByEntity(id)
     const entity = await this.entityRepository.deleteById(id)
     return entity ? this.toDto(entity) : null
+  }
+
+  /** @internal */
+  public async findByIds(ids: string[]): Promise<Entity[]> {
+    return this.entityRepository.findByIds(ids)
   }
 
   private toDto(domainObj: Entity): EntityDto {

@@ -4,7 +4,7 @@ import { googleDriveSchemas } from "./google-drive.schemas.js"
 
 export async function googleDriveRoutes(app: FastifyInstance): Promise<void> {
   const router = app.withTypeProvider<ZodTypeProvider>()
-  // authUrl
+  // getAuthUrl
   router.route({
     method: "GET",
     url: "/google-drive/auth-url",
@@ -13,7 +13,7 @@ export async function googleDriveRoutes(app: FastifyInstance): Promise<void> {
         .resolve("googleDriveController")
         .getAuthUrl(request, reply)
   })
-  // callback
+  // handleCallback
   router.route({
     method: "POST",
     url: "/google-drive/auth/callback",
@@ -23,7 +23,7 @@ export async function googleDriveRoutes(app: FastifyInstance): Promise<void> {
         .resolve("googleDriveController")
         .handleCallback(request, reply)
   })
-  // status
+  // getStatus
   router.route({
     method: "GET",
     url: "/google-drive/status",

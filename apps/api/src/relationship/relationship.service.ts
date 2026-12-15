@@ -27,7 +27,7 @@ export class RelationshipService {
       throw new Error("fromEntityId and toEntityId must differ")
     }
     const ids = [data.fromEntityId, data.toEntityId]
-    const entities = await this.entityService.findByIdsInter(ids)
+    const entities = await this.entityService.findByIds(ids)
     const existingIds = entities.map(entity => entity.id)
     const missingIds = ids.filter(id => !existingIds.includes(id))
     if (missingIds.length > 0) {
@@ -55,7 +55,7 @@ export class RelationshipService {
       throw new Error("fromEntityId and toEntityId must differ")
     }
     const ids = [data.fromEntityId, data.toEntityId]
-    const entities = await this.entityService.findByIdsInter(ids)
+    const entities = await this.entityService.findByIds(ids)
     const existingIds = entities.map(entity => entity.id)
     const missingIds = ids.filter(id => !existingIds.includes(id))
     if (missingIds.length > 0) {
@@ -70,7 +70,8 @@ export class RelationshipService {
     return relationship ? this.toDto(relationship) : null
   }
 
-  public async deleteByEntityInter(entityId: string): Promise<void> {
+  /** @internal */
+  public async deleteByEntity(entityId: string): Promise<void> {
     await this.relationshipRepository.deleteByEntity(entityId)
   }
 
