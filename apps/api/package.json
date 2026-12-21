@@ -21,6 +21,7 @@
     "awilix": "^14.0.1",
     "dotenv": "^17.4.2",
     "fastify": "^5.12.8",
+    "file-type": "^22.4.0",
     "googleapis": "^190.0.0",
     "mongoose": "^9.13.3",
     "pdf-to-img": "^7.0.2",

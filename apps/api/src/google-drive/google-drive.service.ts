@@ -1,6 +1,4 @@
-import { existsSync } from "node:fs"
-import { dirname, resolve } from "node:path"
-import { fileURLToPath } from "node:url"
+import { fileTypeFromFile } from "file-type"
 import type { TokenService } from "../token/token.service.js"
 import type { GoogleDriveClient } from "./google-drive.client.js"
 import type {
@@ -47,12 +45,8 @@ export class GoogleDriveService {
     return { connected: isConnected }
   }
 
-  public async upload(): Promise<string> {
-    const filePath = resolve(
-      dirname(fileURLToPath(import.meta.url)),
-      "../../temp/test.txt"
-    )
-    if (!existsSync(filePath)) throw new Error(`File not found: ${filePath}`)
+  /** @internal */
+  public async upload(filePath: string): Promise<string> {
     const refreshToken = await this.tokenService.getSecretByName(
       "google-refresh-token"
     )
@@ -61,10 +55,16 @@ export class GoogleDriveService {
         "No google token stored. Authorize first via /google-drive/auth-url and /google-drive/auth-callback."
       )
     }
+    const fileType = await fileTypeFromFile(filePath)
+    const folderId = await this.googleDriveClient.getOrCreateFolder(
+      refreshToken,
+      "/_jean"
+    )
     return this.googleDriveClient.uploadFile(
       refreshToken,
       filePath,
-      "text/plain"
+      fileType?.mime ?? "application/octet-stream",
+      folderId
     )
   }
 }

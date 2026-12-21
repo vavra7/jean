@@ -31,16 +31,54 @@ export class GoogleDriveClient {
   public async uploadFile(
     refreshToken: string,
     filePath: string,
-    mimeType: string
+    mimeType: string,
+    folderId: string
   ): Promise<string> {
     const drive = this.getDriver(refreshToken)
     const { data } = await drive.files.create({
-      requestBody: { name: basename(filePath) },
+      requestBody: {
+        name: basename(filePath),
+        parents: [folderId]
+      },
       media: { mimeType, body: createReadStream(filePath) },
       fields: "id"
     })
     if (!data.id) throw new Error("Google Drive upload returned no file id")
     return data.id
+  }
+
+  public async getOrCreateFolder(
+    refreshToken: string,
+    path: string
+  ): Promise<string> {
+    const drive = this.getDriver(refreshToken)
+    let parentId = "root"
+    let folderId = parentId
+    for (const name of path.split("/").filter(Boolean)) {
+      const { data } = await drive.files.list({
+        q: `name = '${name}' and mimeType = 'application/vnd.google-apps.folder' and '${parentId}' in parents and trashed = false`,
+        fields: "files(id)",
+        pageSize: 1
+      })
+      const existingId = data.files?.[0]?.id
+      if (existingId) {
+        folderId = existingId
+      } else {
+        const { data: created } = await drive.files.create({
+          requestBody: {
+            name,
+            mimeType: "application/vnd.google-apps.folder",
+            parents: [parentId]
+          },
+          fields: "id"
+        })
+        if (!created.id)
+          throw new Error("Google Drive folder creation returned no folder id")
+        folderId = created.id
+      }
+      parentId = folderId
+    }
+    return folderId
   }
 
   private getOAuthClient(): InstanceType<typeof google.auth.OAuth2> {
