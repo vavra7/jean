@@ -1,18 +1,39 @@
 const apiBase = import.meta.env.VITE_API_URL ?? "http://localhost:3000"
 
-async function uploadGasReceipts(files: File[]): Promise<string[]> {
-  const form = new FormData()
-  for (const file of files) form.append("files", file)
-  const response = await fetch(`${apiBase}/accounting/gas`, {
-    method: "POST",
-    body: form,
-  })
-  if (!response.ok) {
-    const message = await response.text()
-    throw new Error(message || `Upload failed with status ${response.status}`)
-  }
-  const data = (await response.json()) as { files: string[] }
-  return data.files
+type IngestOptions = {
+  onProgress?: (percent: number) => void
 }
 
-export const accountingApi = { uploadGasReceipts }
+function ingest(file: File, options: IngestOptions = {}): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const form = new FormData()
+    form.append("file", file)
+
+    const request = new XMLHttpRequest()
+    request.open("POST", `${apiBase}/ingestion`)
+
+    request.upload.onprogress = (event) => {
+      if (!event.lengthComputable) return
+      options.onProgress?.(Math.round((event.loaded / event.total) * 100))
+    }
+
+    request.onload = () => {
+      if (request.status >= 200 && request.status < 300) {
+        try {
+          const data = JSON.parse(request.responseText) as { file: string }
+          options.onProgress?.(100)
+          resolve(data.file)
+        } catch {
+          reject(new Error("Invalid response"))
+        }
+        return
+      }
+      reject(new Error(request.responseText || `Upload failed with status ${request.status}`))
+    }
+
+    request.onerror = () => reject(new Error("Upload failed"))
+    request.send(form)
+  })
+}
+
+export const ingestionApi = { ingest }

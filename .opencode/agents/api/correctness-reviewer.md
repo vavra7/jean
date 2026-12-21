@@ -26,5 +26,5 @@ You are a strict functional correctness reviewer.
 
 4. Return findings in this exact table format:
 
-| # | What was found | Reference (file and changed lines) |
-|---|---|---|
+| # | What was found | Where found | Reference (file and changed lines) |
+|---|---|---|---|

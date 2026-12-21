@@ -14,6 +14,10 @@ import type {
   GoogleDriveService
 } from "./google-drive/index.js"
 import type {
+  IngestionController,
+  IngestionService
+} from "./ingestion/index.js"
+import type {
   RelationshipController,
   RelationshipRepository,
   RelationshipService
@@ -38,6 +42,9 @@ declare module "@fastify/awilix" {
     googleDriveClient: GoogleDriveClient
     googleDriveController: GoogleDriveController
     googleDriveService: GoogleDriveService
+    // ingestion
+    ingestionController: IngestionController
+    ingestionService: IngestionService
     // relationship
     relationshipController: RelationshipController
     relationshipRepository: RelationshipRepository

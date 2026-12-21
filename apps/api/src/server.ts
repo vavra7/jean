@@ -14,6 +14,10 @@ import { entityRoutes, registerEntity } from "./entity/index.js"
 import { googleDriveRoutes, registerGoogleDrive } from "./google-drive/index.js"
 import { graph } from "./graph.js"
 import {
+  registerIngestion,
+  registerIngestionRoutes
+} from "./ingestion/index.js"
+import {
   registerRelationship,
   relationshipRoutes
 } from "./relationship/index.js"
@@ -25,7 +29,7 @@ app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)
 
 await app.register(cors, { origin: config.UI_ORIGIN })
-await app.register(multipart)
+await app.register(multipart, { limits: { fileSize: 20 * 1024 * 1024 } })
 await app.register(fastifyAwilixPlugin, {
   disposeOnClose: true,
   disposeOnResponse: true,
@@ -36,12 +40,14 @@ registerConfig(app.diContainer)
 registerAccounting(app.diContainer)
 registerEntity(app.diContainer)
 registerGoogleDrive(app.diContainer)
+registerIngestion(app.diContainer)
 registerRelationship(app.diContainer)
 registerToken(app.diContainer)
 
 await app.register(accountingRoutes)
 await app.register(entityRoutes)
 await app.register(googleDriveRoutes)
+await app.register(registerIngestionRoutes)
 await app.register(relationshipRoutes)
 await app.register(tokenRoutes)
 

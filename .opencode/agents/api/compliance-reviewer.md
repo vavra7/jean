@@ -21,5 +21,5 @@ You are a strict compliance reviewer.
 
 4. Return findings in this exact table format:
 
-| # | What was found | Reference (violated rule) |
-|---|---|---|
+| # | What was found | Where found | Reference (violated rule) |
+|---|---|---|---|

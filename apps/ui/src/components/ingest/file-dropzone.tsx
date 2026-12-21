@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 type FileDropzoneProps = {
-  onFiles: (files: File[]) => void
+  onFile: (file: File) => void
   disabled?: boolean
 }
 
-function FileDropzone({ onFiles, disabled = false }: FileDropzoneProps) {
+function FileDropzone({ onFile, disabled = false }: FileDropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const [dragging, setDragging] = useState(false)
 
@@ -16,9 +16,10 @@ function FileDropzone({ onFiles, disabled = false }: FileDropzoneProps) {
     inputRef.current?.click()
   }
 
-  function handleFiles(fileList: FileList | null) {
-    if (!fileList || fileList.length === 0) return
-    onFiles(Array.from(fileList))
+  function handleFile(fileList: FileList | null) {
+    const file = fileList?.[0]
+    if (!file) return
+    onFile(file)
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
@@ -40,7 +41,7 @@ function FileDropzone({ onFiles, disabled = false }: FileDropzoneProps) {
     event.preventDefault()
     setDragging(false)
     if (disabled) return
-    handleFiles(event.dataTransfer.files)
+    handleFile(event.dataTransfer.files)
   }
 
   return (
@@ -48,7 +49,7 @@ function FileDropzone({ onFiles, disabled = false }: FileDropzoneProps) {
       role="button"
       tabIndex={0}
       aria-disabled={disabled}
-      aria-label="Select PDF receipts"
+      aria-label="Select file"
       onClick={openPicker}
       onKeyDown={handleKeyDown}
       onDragOver={handleDragOver}
@@ -62,20 +63,18 @@ function FileDropzone({ onFiles, disabled = false }: FileDropzoneProps) {
     >
       <CloudUploadIcon className="size-8 text-muted-foreground" />
       <div className="flex flex-col gap-1">
-        <p className="text-sm font-medium">Drop PDF receipts here</p>
-        <p className="text-sm text-muted-foreground">or click to browse files</p>
+        <p className="text-sm font-medium">Drop file here</p>
+        <p className="text-sm text-muted-foreground">or click to browse</p>
       </div>
       <Button type="button" variant="outline" size="sm" disabled={disabled}>
-        Select files
+        Select file
       </Button>
       <input
         ref={inputRef}
         type="file"
-        accept="application/pdf"
-        multiple
         className="hidden"
         onChange={(event) => {
-          handleFiles(event.target.files)
+          handleFile(event.target.files)
           event.target.value = ""
         }}
       />

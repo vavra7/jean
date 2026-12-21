@@ -11,5 +11,5 @@
    - Request DTO: suffix by operation or role (`Create`, `Update`, `Body`); never reuse the response's plain name.
    - Route params: `<Name>Params`.
 7. Name the service method the same as the controller method that calls it.
-8. Internal service methods — not called by a controller — are annotated `/** @internal */`; they prefer domain objects over DTOs for both their return values and parameters.
+8. Internal non-private service methods — not called by a controller — are annotated `/** @internal */`; prefer domain objects over DTOs for return values and parameters.
 9. Order CRUD methods as: Create, Read, Update, Delete — wherever defined, not only route handlers. In services: controller-called CRUD methods first, then `/** @internal */` methods.
