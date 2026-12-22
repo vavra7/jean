@@ -24,7 +24,22 @@ import {
 } from "./relationship/index.js"
 import { registerToken, tokenRoutes } from "./token/index.js"
 
-const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
+const isDev = process.env.NODE_ENV !== "production"
+const app = Fastify({
+  logger: isDev
+    ? {
+        level: "info",
+        transport: {
+          target: "pino-pretty",
+          options: {
+            colorize: true,
+            translateTime: "SYS:HH:MM:ss",
+            ignore: "pid,hostname"
+          }
+        }
+      }
+    : true
+}).withTypeProvider<ZodTypeProvider>()
 
 app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)
