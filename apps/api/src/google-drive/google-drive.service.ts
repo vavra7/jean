@@ -1,4 +1,3 @@
-import { fileTypeFromFile } from "file-type"
 import type { TokenService } from "../token/token.service.js"
 import type { GoogleDriveClient } from "./google-drive.client.js"
 import type {
@@ -46,7 +45,7 @@ export class GoogleDriveService {
   }
 
   /** @internal */
-  public async upload(filePath: string): Promise<string> {
+  public async upload(filePath: string, mimeType: string): Promise<string> {
     const refreshToken = await this.tokenService.getSecretByName(
       "google-refresh-token"
     )
@@ -55,7 +54,6 @@ export class GoogleDriveService {
         "No google token stored. Authorize first via /google-drive/auth-url and /google-drive/auth-callback."
       )
     }
-    const fileType = await fileTypeFromFile(filePath)
     const folderId = await this.googleDriveClient.getOrCreateFolder(
       refreshToken,
       "/_jean"
@@ -63,7 +61,7 @@ export class GoogleDriveService {
     return this.googleDriveClient.uploadFile(
       refreshToken,
       filePath,
-      fileType?.mime ?? "application/octet-stream",
+      mimeType,
       folderId
     )
   }
