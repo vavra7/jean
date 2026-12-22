@@ -8,6 +8,7 @@ function useFiles() {
   const [files, setFiles] = useState<FileDto[]>([])
   const [status, setStatus] = useState<FilesStatus>("loading")
   const [error, setError] = useState<string | null>(null)
+  const [deletingId, setDeletingId] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -29,7 +30,17 @@ function useFiles() {
     }
   }, [])
 
-  return { files, status, error }
+  async function removeFile(id: string): Promise<void> {
+    setDeletingId(id)
+    try {
+      await ingestionApi.deleteFile(id)
+      setFiles((current) => current.filter((file) => file.id !== id))
+    } finally {
+      setDeletingId((current) => (current === id ? null : current))
+    }
+  }
+
+  return { files, status, error, deletingId, removeFile }
 }
 
 export { useFiles }

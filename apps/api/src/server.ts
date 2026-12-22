@@ -29,7 +29,10 @@ const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>()
 app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)
 
-await app.register(cors, { origin: config.UI_ORIGIN })
+await app.register(cors, {
+  origin: config.UI_ORIGIN,
+  methods: ["GET", "HEAD", "POST", "PUT", "DELETE"]
+})
 await app.register(multipart, { limits: { fileSize: 20 * 1024 * 1024 } })
 await app.register(fastifyAwilixPlugin, {
   disposeOnClose: true,

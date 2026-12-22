@@ -58,4 +58,16 @@ function downloadFileUrl(id: string): string {
   return `${apiBase}/files/${id}/download`
 }
 
-export const ingestionApi = { ingest, listFiles, downloadFileUrl }
+async function deleteFile(id: string): Promise<void> {
+  const response = await fetch(`${apiBase}/files/${id}`, { method: "DELETE" })
+  if (!response.ok) {
+    throw new Error(`Failed to delete file with status ${response.status}`)
+  }
+}
+
+export const ingestionApi = {
+  ingest,
+  listFiles,
+  downloadFileUrl,
+  deleteFile,
+}

@@ -39,7 +39,7 @@ export class FileService {
   public async deleteById(id: string): Promise<FileDto | null> {
     const file = await this.fileRepository.findById(id)
     if (!file) return null
-    await this.googleDriveService.delete("file.googleDriveFileId")
+    await this.googleDriveService.delete(file.googleDriveFileId)
     const deleted = await this.fileRepository.deleteById(id)
     return deleted ? this.toDto(deleted) : null
   }
