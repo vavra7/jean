@@ -8,9 +8,9 @@ import { relationshipSchemas } from "./relationship.schemas.js"
 
 export interface RelationshipDto {
   id: string
-  fromEntityId: string
+  fromNodeId: string
   relation: RelationEnum
-  toEntityId: string
+  toNodeId: string
   properties: Record<string, unknown>
   createdAt: string
   updatedAt: string
@@ -26,18 +26,18 @@ export type RelationshipUpdateDto = z.infer<typeof relationshipSchemas.update>
 
 export interface Relationship {
   id: string
-  fromEntityId: string
+  fromNodeId: string
   relation: RelationEnum
-  toEntityId: string
+  toNodeId: string
   properties: Record<string, unknown>
   createdAt: Date
   updatedAt: Date
 }
 
 export interface RelationshipCreate {
-  fromEntityId: string
+  fromNodeId: string
   relation: RelationEnum
-  toEntityId: string
+  toNodeId: string
   properties: Record<string, unknown>
 }
 

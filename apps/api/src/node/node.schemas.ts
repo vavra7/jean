@@ -1,25 +1,25 @@
 import mongoose from "mongoose"
 import { z } from "zod"
-import { EntityType } from "./entity.enums.js"
+import { NodeType } from "./node.enums.js"
 
-const entityCreateSchema = z.object({
-  type: z.enum(EntityType),
+const nodeCreateSchema = z.object({
+  type: z.enum(NodeType),
   name: z.string().min(1).trim(),
   description: z.string().nullable(),
   properties: z.record(z.string(), z.unknown()),
   aliases: z.array(z.string().trim())
 })
 
-const entityIdParamsSchema = z.object({
+const nodeIdParamsSchema = z.object({
   id: z.string().refine(id => mongoose.isObjectIdOrHexString(id), {
     message: "Invalid MongoDB ObjectId"
   })
 })
 
-const entityUpdateSchema = entityCreateSchema
+const nodeUpdateSchema = nodeCreateSchema
 
-export const entitySchemas = {
-  create: entityCreateSchema,
-  idParams: entityIdParamsSchema,
-  update: entityUpdateSchema
+export const nodeSchemas = {
+  create: nodeCreateSchema,
+  idParams: nodeIdParamsSchema,
+  update: nodeUpdateSchema
 }

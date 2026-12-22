@@ -3,11 +3,11 @@ import { z } from "zod"
 import { RelationEnum } from "./relationship.enums.js"
 
 const relationshipCreateSchema = z.object({
-  fromEntityId: z.string().refine(id => mongoose.isObjectIdOrHexString(id), {
+  fromNodeId: z.string().refine(id => mongoose.isObjectIdOrHexString(id), {
     message: "Invalid MongoDB ObjectId"
   }),
   relation: z.enum(RelationEnum),
-  toEntityId: z.string().refine(id => mongoose.isObjectIdOrHexString(id), {
+  toNodeId: z.string().refine(id => mongoose.isObjectIdOrHexString(id), {
     message: "Invalid MongoDB ObjectId"
   }),
   properties: z.record(z.string(), z.unknown())

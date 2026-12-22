@@ -4,11 +4,6 @@ import type {
   ReceiptDateService
 } from "./accounting/index.js"
 import type {
-  EntityController,
-  EntityRepository,
-  EntityService
-} from "./entity/index.js"
-import type {
   GoogleDriveClient,
   GoogleDriveController,
   GoogleDriveService
@@ -17,6 +12,11 @@ import type {
   IngestionController,
   IngestionService
 } from "./ingestion/index.js"
+import type {
+  NodeController,
+  NodeRepository,
+  NodeService
+} from "./node/index.js"
 import type {
   RelationshipController,
   RelationshipRepository,
@@ -34,10 +34,6 @@ declare module "@fastify/awilix" {
     accountingController: AccountingController
     accountingService: AccountingService
     receiptDateService: ReceiptDateService
-    // entity
-    entityController: EntityController
-    entityRepository: EntityRepository
-    entityService: EntityService
     // google-drive
     googleDriveClient: GoogleDriveClient
     googleDriveController: GoogleDriveController
@@ -45,6 +41,10 @@ declare module "@fastify/awilix" {
     // ingestion
     ingestionController: IngestionController
     ingestionService: IngestionService
+    // node
+    nodeController: NodeController
+    nodeRepository: NodeRepository
+    nodeService: NodeService
     // relationship
     relationshipController: RelationshipController
     relationshipRepository: RelationshipRepository

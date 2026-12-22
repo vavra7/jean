@@ -1,19 +1,19 @@
 import { model, Schema } from "mongoose"
-import { EntityType } from "./entity.enums.js"
+import { NodeType } from "./node.enums.js"
 
-export const entitySchema = new Schema(
+export const nodeSchema = new Schema(
   {
     type: {
       type: String,
       required: true,
-      enum: Object.values(EntityType)
+      enum: Object.values(NodeType)
     },
     name: { type: String, required: true, trim: true },
     description: { type: String, default: null },
     properties: { type: Schema.Types.Mixed, default: {} },
     aliases: [{ type: String, trim: true }]
   },
-  { timestamps: true, collection: "entities" }
+  { timestamps: true, collection: "nodes" }
 )
 
-export const EntityModel = model("Entity", entitySchema)
+export const NodeModel = model("Node", nodeSchema)

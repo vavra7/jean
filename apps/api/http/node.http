@@ -1,5 +1,5 @@
 ### create
-POST http://localhost:3000/entities
+POST http://localhost:3000/nodes
 Content-Type: application/json
 
 {
@@ -11,13 +11,13 @@ Content-Type: application/json
 }
 
 ### find all
-GET http://localhost:3000/entities
+GET http://localhost:3000/nodes
 
 ### find by id
-GET http://localhost:3000/entities/id
+GET http://localhost:3000/nodes/id
 
 ### update by id 
-PUT http://localhost:3000/entities/6b1babc6c642c19d208567e7
+PUT http://localhost:3000/nodes/6b1babc6c642c19d208567e7
 Content-Type: application/json
 
 {
@@ -29,4 +29,4 @@ Content-Type: application/json
 }
 
 ### delete by id
-DELETE http://localhost:3000/entities/id
+DELETE http://localhost:3000/nodes/id

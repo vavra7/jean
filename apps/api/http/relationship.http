@@ -3,9 +3,9 @@ POST http://localhost:3000/relationships
 Content-Type: application/json
 
 {
-  "fromEntityId": "6b1babc6c642c19d208567e7",
+  "fromNodeId": "6b1babc6c642c19d208567e7",
   "relation": "RELATED_TO",
-  "toEntityId": "6b1babc6c642c19d208567e8",
+  "toNodeId": "6b1babc6c642c19d208567e8",
   "properties": { "note": "demo" }
 }
 
@@ -20,9 +20,9 @@ PUT http://localhost:3000/relationships/id
 Content-Type: application/json
 
 {
-  "fromEntityId": "6b1babc6c642c19d208567e7",
+  "fromNodeId": "6b1babc6c642c19d208567e7",
   "relation": "OWNS",
-  "toEntityId": "6b1babc6c642c19d208567e8",
+  "toNodeId": "6b1babc6c642c19d208567e8",
   "properties": { "note": "updated" }
 }
 

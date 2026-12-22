@@ -1,5 +1,5 @@
 import { asClass, type AwilixContainer } from "awilix"
-import type { EntityService } from "../entity/index.js"
+import type { NodeService } from "../node/index.js"
 import { RelationshipController } from "./relationship.controller.js"
 import { RelationshipRepository } from "./relationship.repository.js"
 import { RelationshipService } from "./relationship.service.js"
@@ -13,12 +13,12 @@ export function registerRelationship(container: AwilixContainer): void {
     relationshipService: asClass(RelationshipService)
       .scoped()
       .inject(resolvingContainer => ({
-        entityService: new Proxy(
+        nodeService: new Proxy(
           {},
           {
             get: (_target, property) =>
               Reflect.get(
-                resolvingContainer.resolve<EntityService>("entityService"),
+                resolvingContainer.resolve<NodeService>("nodeService"),
                 property
               )
           }
