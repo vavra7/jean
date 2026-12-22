@@ -36,4 +36,22 @@ function ingest(file: File, options: IngestOptions = {}): Promise<string> {
   })
 }
 
-export const ingestionApi = { ingest }
+export interface FileDto {
+  id: string
+  name: string
+  mimeType: string
+  size: number
+  googleDriveFileId: string
+  createdAt: string
+  updatedAt: string
+}
+
+async function listFiles(): Promise<FileDto[]> {
+  const response = await fetch(`${apiBase}/files`)
+  if (!response.ok) {
+    throw new Error(`Failed to fetch files with status ${response.status}`)
+  }
+  return (await response.json()) as FileDto[]
+}
+
+export const ingestionApi = { ingest, listFiles }
