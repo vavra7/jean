@@ -1,0 +1,5 @@
+### find all
+GET http://localhost:3000/files
+
+### find by id
+GET http://localhost:3000/files/6b20058e6e7d069b35014615

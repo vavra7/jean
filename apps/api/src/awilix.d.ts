@@ -4,6 +4,11 @@ import type {
   ReceiptDateService
 } from "./accounting/index.js"
 import type {
+  FileController,
+  FileRepository,
+  FileService
+} from "./file/index.js"
+import type {
   GoogleDriveClient,
   GoogleDriveController,
   GoogleDriveService
@@ -34,6 +39,10 @@ declare module "@fastify/awilix" {
     accountingController: AccountingController
     accountingService: AccountingService
     receiptDateService: ReceiptDateService
+    // file
+    fileController: FileController
+    fileRepository: FileRepository
+    fileService: FileService
     // google-drive
     googleDriveClient: GoogleDriveClient
     googleDriveController: GoogleDriveController

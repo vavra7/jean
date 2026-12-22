@@ -6,7 +6,6 @@ mode: subagent
 You are a strict compliance reviewer.
 
 1. Read:
-   - `docs/agent-discipline.md`
    - `docs/design-principles.md`
    - `docs/code-conventions.md`
 
