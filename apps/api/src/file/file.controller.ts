@@ -49,4 +49,17 @@ export class FileController {
       )
       .send(download.stream)
   }
+
+  public async deleteById(
+    request: FastifyRequest<{ Params: FileIdParams }>,
+    reply: FastifyReply
+  ): Promise<unknown> {
+    const file = await this.fileService.deleteById(request.params.id)
+    if (!file) {
+      return reply
+        .code(404)
+        .send({ error: `File with id ${request.params.id} not found` })
+    }
+    return reply.code(204).send()
+  }
 }

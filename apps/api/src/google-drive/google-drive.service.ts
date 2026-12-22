@@ -66,6 +66,18 @@ export class GoogleDriveService {
     return this.googleDriveClient.downloadFile(refreshToken, fileId)
   }
 
+  /** @internal */
+  public async delete(fileId: string): Promise<void> {
+    const refreshToken = await this.getRefreshToken()
+    const isPresent = await this.googleDriveClient.isFilePresent(
+      refreshToken,
+      fileId
+    )
+    if (isPresent) {
+      await this.googleDriveClient.deleteFile(refreshToken, fileId)
+    }
+  }
+
   private async getRefreshToken(): Promise<string> {
     const refreshToken = await this.tokenService.getSecretByName(
       "google-refresh-token"

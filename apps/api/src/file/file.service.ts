@@ -36,6 +36,14 @@ export class FileService {
     return { stream, name: file.name, mimeType: file.mimeType, size: file.size }
   }
 
+  public async deleteById(id: string): Promise<FileDto | null> {
+    const file = await this.fileRepository.findById(id)
+    if (!file) return null
+    await this.googleDriveService.delete("file.googleDriveFileId")
+    const deleted = await this.fileRepository.deleteById(id)
+    return deleted ? this.toDto(deleted) : null
+  }
+
   /** @internal */
   public async create(data: FileCreate): Promise<File> {
     return this.fileRepository.create(data)

@@ -6,3 +6,4 @@
 4. For all mutating routes, send full object with all keys present; represent empty values explicitly (name: string | null), never by omission/optional key (name?: string | null | undefined). Avoid default values.
 5. Return semantically correct status codes with empty payloads; never fake success via 200 {success: true} — use 204.
 6. Service returns the final DTO; controller sends it as-is, no further mutation.
+7. Rely on framework-level exception handling; do not use try/catch unless intentionally preventing an error from propagating.

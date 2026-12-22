@@ -21,6 +21,14 @@ export class FileRepository {
     return this.toDomainObj(doc)
   }
 
+  public async deleteById(id: string): Promise<File | null> {
+    const doc = await FileModel.findByIdAndDelete(id).exec()
+    if (!doc) {
+      return null
+    }
+    return this.toDomainObj(doc)
+  }
+
   private toDomainObj(doc: HydratedDocument<FileDoc>): File {
     return {
       id: doc._id.toString(),

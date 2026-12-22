@@ -27,4 +27,12 @@ export async function fileRoutes(app: FastifyInstance): Promise<void> {
     handler: (request, reply) =>
       request.diScope.resolve("fileController").download(request, reply)
   })
+  // deleteById
+  router.route({
+    method: "DELETE",
+    url: "/files/:id",
+    schema: { params: fileSchemas.idParams },
+    handler: (request, reply) =>
+      request.diScope.resolve("fileController").deleteById(request, reply)
+  })
 }

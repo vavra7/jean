@@ -60,6 +60,19 @@ export class GoogleDriveClient {
     return data
   }
 
+  public async isFilePresent(
+    refreshToken: string,
+    fileId: string
+  ): Promise<boolean> {
+    const drive = this.getDriver(refreshToken)
+    try {
+      await drive.files.get({ fileId, fields: "id" })
+      return true
+    } catch {
+      return false
+    }
+  }
+
   public async getOrCreateFolder(
     refreshToken: string,
     path: string
@@ -92,6 +105,11 @@ export class GoogleDriveClient {
       parentId = folderId
     }
     return folderId
+  }
+
+  public async deleteFile(refreshToken: string, fileId: string): Promise<void> {
+    const drive = this.getDriver(refreshToken)
+    await drive.files.delete({ fileId })
   }
 
   private getOAuthClient(): InstanceType<typeof google.auth.OAuth2> {
