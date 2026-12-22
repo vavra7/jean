@@ -1,4 +1,5 @@
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
+import { Button } from "@/components/ui/button"
 import {
   Table,
   TableBody,
@@ -8,6 +9,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { useFiles } from "@/hooks/use-files"
+import { ingestionApi } from "@/lib/api"
 
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -36,19 +38,20 @@ function FilesPage() {
           <TableHead>Type</TableHead>
           <TableHead>Size</TableHead>
           <TableHead>Created</TableHead>
+          <TableHead>Actions</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {status === "loading" && (
           <TableRow>
-            <TableCell colSpan={4} className="text-center text-muted-foreground">
+            <TableCell colSpan={5} className="text-center text-muted-foreground">
               Loading...
             </TableCell>
           </TableRow>
         )}
         {status === "error" && (
           <TableRow>
-            <TableCell colSpan={4}>
+            <TableCell colSpan={5}>
               <Alert variant="destructive">
                 <AlertTitle>Failed to load files</AlertTitle>
                 <AlertDescription>{error}</AlertDescription>
@@ -58,7 +61,7 @@ function FilesPage() {
         )}
         {status === "success" && files.length === 0 && (
           <TableRow>
-            <TableCell colSpan={4} className="text-center text-muted-foreground">
+            <TableCell colSpan={5} className="text-center text-muted-foreground">
               No files yet. Ingest one first.
             </TableCell>
           </TableRow>
@@ -70,6 +73,11 @@ function FilesPage() {
               <TableCell className="text-muted-foreground">{file.mimeType}</TableCell>
               <TableCell className="text-muted-foreground">{formatSize(file.size)}</TableCell>
               <TableCell className="text-muted-foreground">{formatDate(file.createdAt)}</TableCell>
+              <TableCell>
+                <Button variant="link" size="sm" asChild>
+                  <a href={ingestionApi.downloadFileUrl(file.id)}>Download</a>
+                </Button>
+              </TableCell>
             </TableRow>
           ))}
       </TableBody>

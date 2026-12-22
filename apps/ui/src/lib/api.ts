@@ -54,4 +54,8 @@ async function listFiles(): Promise<FileDto[]> {
   return (await response.json()) as FileDto[]
 }
 
-export const ingestionApi = { ingest, listFiles }
+function downloadFileUrl(id: string): string {
+  return `${apiBase}/files/${id}/download`
+}
+
+export const ingestionApi = { ingest, listFiles, downloadFileUrl }
