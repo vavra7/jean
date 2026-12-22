@@ -1,5 +1,6 @@
 import { createReadStream } from "node:fs"
 import { basename } from "node:path"
+import type { Readable } from "node:stream"
 import { type Auth, drive_v3, google } from "googleapis"
 import { config } from "../config/index.js"
 
@@ -45,6 +46,18 @@ export class GoogleDriveClient {
     })
     if (!data.id) throw new Error("Google Drive upload returned no file id")
     return data.id
+  }
+
+  public async downloadFile(
+    refreshToken: string,
+    fileId: string
+  ): Promise<Readable> {
+    const drive = this.getDriver(refreshToken)
+    const { data } = await drive.files.get(
+      { fileId, alt: "media" },
+      { responseType: "stream" }
+    )
+    return data
   }
 
   public async getOrCreateFolder(

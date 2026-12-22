@@ -29,4 +29,24 @@ export class FileController {
     }
     return reply.code(200).send(file)
   }
+
+  public async download(
+    request: FastifyRequest<{ Params: FileIdParams }>,
+    reply: FastifyReply
+  ): Promise<unknown> {
+    const download = await this.fileService.download(request.params.id)
+    if (!download) {
+      return reply
+        .code(404)
+        .send({ error: `File with id ${request.params.id} not found` })
+    }
+    return reply
+      .header("Content-Type", download.mimeType)
+      .header("Content-Length", download.size)
+      .header(
+        "Content-Disposition",
+        `attachment; filename="${download.name.replace(/"/g, '\\"')}"`
+      )
+      .send(download.stream)
+  }
 }

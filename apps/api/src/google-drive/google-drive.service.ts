@@ -1,3 +1,4 @@
+import type { Readable } from "node:stream"
 import type { TokenService } from "../token/token.service.js"
 import type { GoogleDriveClient } from "./google-drive.client.js"
 import type {
@@ -46,14 +47,7 @@ export class GoogleDriveService {
 
   /** @internal */
   public async upload(filePath: string, mimeType: string): Promise<string> {
-    const refreshToken = await this.tokenService.getSecretByName(
-      "google-refresh-token"
-    )
-    if (!refreshToken) {
-      throw new Error(
-        "No google token stored. Authorize first via /google-drive/auth-url and /google-drive/auth-callback."
-      )
-    }
+    const refreshToken = await this.getRefreshToken()
     const folderId = await this.googleDriveClient.getOrCreateFolder(
       refreshToken,
       "/_jean"
@@ -64,5 +58,23 @@ export class GoogleDriveService {
       mimeType,
       folderId
     )
+  }
+
+  /** @internal */
+  public async download(fileId: string): Promise<Readable> {
+    const refreshToken = await this.getRefreshToken()
+    return this.googleDriveClient.downloadFile(refreshToken, fileId)
+  }
+
+  private async getRefreshToken(): Promise<string> {
+    const refreshToken = await this.tokenService.getSecretByName(
+      "google-refresh-token"
+    )
+    if (!refreshToken) {
+      throw new Error(
+        "No google token stored. Authorize first via /google-drive/auth-url and /google-drive/auth-callback."
+      )
+    }
+    return refreshToken
   }
 }

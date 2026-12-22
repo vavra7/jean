@@ -19,4 +19,12 @@ export async function fileRoutes(app: FastifyInstance): Promise<void> {
     handler: (request, reply) =>
       request.diScope.resolve("fileController").findById(request, reply)
   })
+  // download
+  router.route({
+    method: "GET",
+    url: "/files/:id/download",
+    schema: { params: fileSchemas.idParams },
+    handler: (request, reply) =>
+      request.diScope.resolve("fileController").download(request, reply)
+  })
 }

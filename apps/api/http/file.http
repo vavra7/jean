@@ -3,3 +3,6 @@ GET http://localhost:3000/files
 
 ### find by id
 GET http://localhost:3000/files/6b20058e6e7d069b35014615
+
+### download
+GET http://localhost:3000/files/6b2a6a5f58eed9aee0d18a39/download

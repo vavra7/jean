@@ -1,3 +1,4 @@
+import type { Readable } from "node:stream"
 import type { InferSchemaType } from "mongoose"
 import type { z } from "zod"
 import type { fileSchema } from "./file.model.js"
@@ -16,6 +17,13 @@ export interface FileDto {
 }
 
 export type FileIdParams = z.infer<typeof fileSchemas.idParams>
+
+export interface FileDownload {
+  stream: Readable
+  name: string
+  mimeType: string
+  size: number
+}
 
 // Domain objects
 
