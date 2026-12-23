@@ -7,3 +7,4 @@
 5. Return semantically correct status codes with empty payloads; never fake success via 200 {success: true} — use 204.
 6. Service returns the final DTO; controller sends it as-is, no further mutation.
 7. Rely on framework-level exception handling; do not use try/catch unless intentionally preventing an error from propagating.
+8. Service methods called by controllers take and return DTOs, never domain objects — all operations; primitives (boolean, string, number) are fine as-is. Domain↔DTO mapping happens inside the service (e.g. `update(id, data: XUpdateDto): Promise<XDto>`, not `update(id, data: XUpdate): Promise<X>`).

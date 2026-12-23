@@ -2,7 +2,7 @@ import { model, Schema } from "mongoose"
 
 export const tokenSchema = new Schema(
   {
-    name: { type: String, required: true, trim: true },
+    name: { type: String, required: true },
     value: { type: String, required: true }
   },
   { timestamps: true, collection: "tokens" }

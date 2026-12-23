@@ -9,6 +9,7 @@ import {
 import Fastify from "fastify"
 import mongoose from "mongoose"
 import { accountingRoutes, registerAccounting } from "./accounting/index.js"
+import { aiProviderRoutes, registerAiProvider } from "./ai-provider/index.js"
 import { config, registerConfig } from "./config/index.js"
 import { fileRoutes, registerFile } from "./file/index.js"
 import { googleDriveRoutes, registerGoogleDrive } from "./google-drive/index.js"
@@ -58,6 +59,7 @@ await app.register(fastifyAwilixPlugin, {
 registerConfig(app.diContainer)
 registerFile(app.diContainer)
 registerAccounting(app.diContainer)
+registerAiProvider(app.diContainer)
 registerNode(app.diContainer)
 registerGoogleDrive(app.diContainer)
 registerIngestion(app.diContainer)
@@ -65,6 +67,7 @@ registerRelationship(app.diContainer)
 registerToken(app.diContainer)
 
 await app.register(accountingRoutes)
+await app.register(aiProviderRoutes)
 await app.register(fileRoutes)
 await app.register(nodeRoutes)
 await app.register(googleDriveRoutes)

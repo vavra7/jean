@@ -4,6 +4,11 @@ import type {
   ReceiptDateService
 } from "./accounting/index.js"
 import type {
+  AiProviderController,
+  AiProviderRepository,
+  AiProviderService
+} from "./ai-provider/index.js"
+import type {
   FileController,
   FileRepository,
   FileService
@@ -39,6 +44,10 @@ declare module "@fastify/awilix" {
     accountingController: AccountingController
     accountingService: AccountingService
     receiptDateService: ReceiptDateService
+    // ai-provider
+    aiProviderController: AiProviderController
+    aiProviderRepository: AiProviderRepository
+    aiProviderService: AiProviderService
     // file
     fileController: FileController
     fileRepository: FileRepository
