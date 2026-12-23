@@ -33,10 +33,10 @@ import type {
   RelationshipService
 } from "./relationship/index.js"
 import type {
-  TokenController,
-  TokenRepository,
-  TokenService
-} from "./token/index.js"
+  SecretController,
+  SecretRepository,
+  SecretService
+} from "./secret/index.js"
 
 declare module "@fastify/awilix" {
   interface Cradle {
@@ -67,9 +67,9 @@ declare module "@fastify/awilix" {
     relationshipController: RelationshipController
     relationshipRepository: RelationshipRepository
     relationshipService: RelationshipService
-    // token
-    tokenController: TokenController
-    tokenRepository: TokenRepository
-    tokenService: TokenService
+    // secret
+    secretController: SecretController
+    secretRepository: SecretRepository
+    secretService: SecretService
   }
 }

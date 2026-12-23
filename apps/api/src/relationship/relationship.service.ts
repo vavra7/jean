@@ -2,9 +2,9 @@ import type { NodeService } from "../node/index.js"
 import type { RelationshipRepository } from "./relationship.repository.js"
 import type {
   Relationship,
-  RelationshipCreate,
+  RelationshipCreateDto,
   RelationshipDto,
-  RelationshipUpdate
+  RelationshipUpdateDto
 } from "./relationship.types.js"
 
 export class RelationshipService {
@@ -22,7 +22,7 @@ export class RelationshipService {
     this.relationshipRepository = relationshipRepository
   }
 
-  public async create(data: RelationshipCreate): Promise<RelationshipDto> {
+  public async create(data: RelationshipCreateDto): Promise<RelationshipDto> {
     if (data.fromNodeId === data.toNodeId) {
       throw new Error("fromNodeId and toNodeId must differ")
     }
@@ -49,7 +49,7 @@ export class RelationshipService {
 
   public async updateById(
     id: string,
-    data: RelationshipUpdate
+    data: RelationshipUpdateDto
   ): Promise<RelationshipDto | null> {
     if (data.fromNodeId === data.toNodeId) {
       throw new Error("fromNodeId and toNodeId must differ")

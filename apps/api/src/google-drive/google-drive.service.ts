@@ -1,5 +1,5 @@
 import type { Readable } from "node:stream"
-import type { TokenService } from "../token/token.service.js"
+import type { SecretService } from "../secret/secret.service.js"
 import type { GoogleDriveClient } from "./google-drive.client.js"
 import type {
   GoogleDriveAuthUrlDto,
@@ -7,17 +7,17 @@ import type {
 } from "./google-drive.types.js"
 
 export class GoogleDriveService {
-  private readonly tokenService: TokenService
+  private readonly secretService: SecretService
   private readonly googleDriveClient: GoogleDriveClient
 
   constructor({
     googleDriveClient,
-    tokenService
+    secretService
   }: {
     googleDriveClient: GoogleDriveClient
-    tokenService: TokenService
+    secretService: SecretService
   }) {
-    this.tokenService = tokenService
+    this.secretService = secretService
     this.googleDriveClient = googleDriveClient
   }
 
@@ -30,14 +30,14 @@ export class GoogleDriveService {
     if (!credentials.refresh_token) {
       throw new Error("No refresh token returned. Please retry authorization.")
     }
-    await this.tokenService.upsert({
+    await this.secretService.upsert({
       name: "google-refresh-token",
       value: credentials.refresh_token
     })
   }
 
   public async getStatus(): Promise<GoogleDriveStatusDto> {
-    const refreshToken = await this.tokenService.getSecretByName(
+    const refreshToken = await this.secretService.getByName(
       "google-refresh-token"
     )
     if (!refreshToken) return { connected: false }
@@ -79,7 +79,7 @@ export class GoogleDriveService {
   }
 
   private async getRefreshToken(): Promise<string> {
-    const refreshToken = await this.tokenService.getSecretByName(
+    const refreshToken = await this.secretService.getByName(
       "google-refresh-token"
     )
     if (!refreshToken) {

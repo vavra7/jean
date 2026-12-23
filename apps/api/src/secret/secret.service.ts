@@ -5,74 +5,75 @@ import {
   randomBytes
 } from "node:crypto"
 import { config } from "../config/index.js"
-import type { TokenRepository } from "./token.repository.js"
+import type { SecretRepository } from "./secret.repository.js"
 import type {
-  Token,
-  TokenCreate,
-  TokenDto,
-  TokenUpdate
-} from "./token.types.js"
+  Secret,
+  SecretCreateDto,
+  SecretDto,
+  SecretUpdate,
+  SecretUpdateDto
+} from "./secret.types.js"
 
-export class TokenService {
-  private readonly tokenRepository: TokenRepository
+export class SecretService {
+  private readonly secretRepository: SecretRepository
   private readonly encryptionKey = createHash("sha256")
-    .update(config.TOKEN_ENCRYPTION_KEY)
+    .update(config.SECRET_ENCRYPTION_KEY)
     .digest()
 
-  constructor({ tokenRepository }: { tokenRepository: TokenRepository }) {
-    this.tokenRepository = tokenRepository
+  constructor({ secretRepository }: { secretRepository: SecretRepository }) {
+    this.secretRepository = secretRepository
   }
 
-  public async create(data: TokenCreate): Promise<TokenDto> {
-    const token = await this.tokenRepository.create({
+  public async create(data: SecretCreateDto): Promise<SecretDto> {
+    const secret = await this.secretRepository.create({
       ...data,
       value: this.encrypt(data.value)
     })
-    return this.toDto(token)
+    return this.toDto(secret)
   }
 
-  public async findAll(): Promise<TokenDto[]> {
-    const tokens = await this.tokenRepository.findAll()
-    return tokens.map(token => this.toDto(token))
+  public async findAll(): Promise<SecretDto[]> {
+    const secrets = await this.secretRepository.findAll()
+    return secrets.map(secret => this.toDto(secret))
   }
 
-  public async findById(id: string): Promise<TokenDto | null> {
-    const token = await this.tokenRepository.findById(id)
-    return token ? this.toDto(token) : null
+  public async findById(id: string): Promise<SecretDto | null> {
+    const secret = await this.secretRepository.findById(id)
+    return secret ? this.toDto(secret) : null
   }
 
   public async updateById(
     id: string,
-    data: TokenUpdate
-  ): Promise<TokenDto | null> {
-    const token = await this.tokenRepository.updateById(id, {
+    data: SecretUpdateDto
+  ): Promise<SecretDto | null> {
+    const secret = await this.secretRepository.updateById(id, {
       ...data,
       value: this.encrypt(data.value)
     })
-    return token ? this.toDto(token) : null
+    return secret ? this.toDto(secret) : null
   }
 
-  public async deleteById(id: string): Promise<TokenDto | null> {
-    const token = await this.tokenRepository.deleteById(id)
-    return token ? this.toDto(token) : null
-  }
-
-  /** @internal */
-  public async getSecretByName(name: string): Promise<string | null> {
-    const token = await this.tokenRepository.findByName(name)
-    return token ? this.decrypt(token.value) : null
+  public async deleteById(id: string): Promise<SecretDto | null> {
+    const secret = await this.secretRepository.deleteById(id)
+    return secret ? this.toDto(secret) : null
   }
 
   /** @internal */
-  public async upsert(data: TokenUpdate): Promise<Token> {
-    const token = await this.tokenRepository.upsert({
+  public async getByName(name: string): Promise<string | null> {
+    const secret = await this.secretRepository.findByName(name)
+    return secret ? this.decrypt(secret.value) : null
+  }
+
+  /** @internal */
+  public async upsert(data: SecretUpdate): Promise<Secret> {
+    const secret = await this.secretRepository.upsert({
       ...data,
       value: this.encrypt(data.value)
     })
-    return token
+    return secret
   }
 
-  private toDto(domainObj: Token): TokenDto {
+  private toDto(domainObj: Secret): SecretDto {
     const value = this.decrypt(domainObj.value)
     const mask =
       value.length > 4 ? "*".repeat(value.length - 4) + value.slice(-4) : "*"

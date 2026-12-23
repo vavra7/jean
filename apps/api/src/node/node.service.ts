@@ -1,6 +1,11 @@
 import type { RelationshipService } from "../relationship/index.js"
 import type { NodeRepository } from "./node.repository.js"
-import type { Node, NodeCreate, NodeDto, NodeUpdate } from "./node.types.js"
+import type {
+  Node,
+  NodeCreateDto,
+  NodeDto,
+  NodeUpdateDto
+} from "./node.types.js"
 
 export class NodeService {
   private readonly nodeRepository: NodeRepository
@@ -17,7 +22,7 @@ export class NodeService {
     this.relationshipService = relationshipService
   }
 
-  public async create(data: NodeCreate): Promise<NodeDto> {
+  public async create(data: NodeCreateDto): Promise<NodeDto> {
     const node = await this.nodeRepository.create(data)
     return this.toDto(node)
   }
@@ -34,7 +39,7 @@ export class NodeService {
 
   public async updateById(
     id: string,
-    data: NodeUpdate
+    data: NodeUpdateDto
   ): Promise<NodeDto | null> {
     const node = await this.nodeRepository.updateById(id, data)
     return node ? this.toDto(node) : null

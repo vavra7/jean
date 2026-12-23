@@ -8,7 +8,7 @@ const envSchema = z.object({
   GOOGLE_CLIENT_SECRET: z.string().min(1),
   GOOGLE_DRIVE_FOLDER_ID: z.string().min(1),
   MONGO_URL: z.string().min(1),
-  TOKEN_ENCRYPTION_KEY: z.string().min(1)
+  SECRET_ENCRYPTION_KEY: z.string().min(1)
 })
 
 export const configSchemas = { env: envSchema }

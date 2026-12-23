@@ -23,7 +23,7 @@ import {
   registerRelationship,
   relationshipRoutes
 } from "./relationship/index.js"
-import { registerToken, tokenRoutes } from "./token/index.js"
+import { registerSecret, secretRoutes } from "./secret/index.js"
 
 const isDev = process.env.NODE_ENV !== "production"
 const app = Fastify({
@@ -64,7 +64,7 @@ registerNode(app.diContainer)
 registerGoogleDrive(app.diContainer)
 registerIngestion(app.diContainer)
 registerRelationship(app.diContainer)
-registerToken(app.diContainer)
+registerSecret(app.diContainer)
 
 await app.register(accountingRoutes)
 await app.register(aiProviderRoutes)
@@ -73,7 +73,7 @@ await app.register(nodeRoutes)
 await app.register(googleDriveRoutes)
 await app.register(registerIngestionRoutes)
 await app.register(relationshipRoutes)
-await app.register(tokenRoutes)
+await app.register(secretRoutes)
 
 app.get("/hello", async () => ({ message: "Hello, World!" }))
 app.post<{ Body: { text: string } }>("/langgraph", async request =>
