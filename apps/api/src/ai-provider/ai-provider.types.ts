@@ -9,7 +9,7 @@ export interface AiProviderDto {
   id: string
   name: string
   baseUrl: string
-  apiKey: string | null
+  secretId: string | null
   modelId: string
 }
 
@@ -25,18 +25,24 @@ export interface AiProvider {
   id: string
   name: string
   baseUrl: string
-  apiKey: string | null
+  secretId: string | null
   modelId: string
 }
 
 export interface AiProviderCreate {
+  id?: string
   name: string
   baseUrl: string
-  apiKey: string | null
+  secretId: string | null
   modelId: string
 }
 
-export type AiProviderUpdate = AiProviderCreate
+export interface AiProviderUpdate {
+  name: string
+  baseUrl: string
+  secretId: string | null
+  modelId: string
+}
 
 // Mongoose document
 

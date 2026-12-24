@@ -1,3 +1,5 @@
+import { Types } from "mongoose"
+import type { SecretService } from "../secret/secret.service.js"
 import type { AiProviderRepository } from "./ai-provider.repository.js"
 import type {
   AiProvider,
@@ -8,17 +10,32 @@ import type {
 
 export class AiProviderService {
   private readonly aiProviderRepository: AiProviderRepository
+  private readonly secretService: SecretService
 
   constructor({
-    aiProviderRepository
+    aiProviderRepository,
+    secretService
   }: {
     aiProviderRepository: AiProviderRepository
+    secretService: SecretService
   }) {
     this.aiProviderRepository = aiProviderRepository
+    this.secretService = secretService
   }
 
   public async create(data: AiProviderCreateDto): Promise<AiProviderDto> {
-    const provider = await this.aiProviderRepository.create(data)
+    const providerId = new Types.ObjectId().toString()
+    const secret = await this.secretService.create({
+      name: providerId,
+      value: data.apiKey
+    })
+    const provider = await this.aiProviderRepository.create({
+      id: providerId,
+      name: data.name,
+      baseUrl: data.baseUrl,
+      secretId: secret.id,
+      modelId: data.modelId
+    })
     return this.toDto(provider)
   }
 
@@ -42,7 +59,13 @@ export class AiProviderService {
 
   public async deleteById(id: string): Promise<AiProviderDto | null> {
     const provider = await this.aiProviderRepository.deleteById(id)
-    return provider ? this.toDto(provider) : null
+    if (!provider) {
+      return null
+    }
+    if (provider.secretId) {
+      await this.secretService.deleteById(provider.secretId)
+    }
+    return this.toDto(provider)
   }
 
   private toDto(provider: AiProvider): AiProviderDto {
@@ -50,7 +73,7 @@ export class AiProviderService {
       id: provider.id,
       name: provider.name,
       baseUrl: provider.baseUrl,
-      apiKey: provider.apiKey,
+      secretId: provider.secretId,
       modelId: provider.modelId
     }
   }

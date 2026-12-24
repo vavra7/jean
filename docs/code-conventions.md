@@ -14,3 +14,4 @@
 8. Internal non-private service methods — not called by a controller — are annotated `/** @internal */`; prefer domain objects over DTOs for return values and parameters.
 9. Order CRUD methods as: Create, Read, Update, Delete — wherever defined, not only route handlers. In services: controller-called CRUD methods first, then `/** @internal */` methods.
 10. Never repeat the receiver/module name in a method name; the call site already conveys it. `whateverService.createWhatever()` → `whateverService.create()`.
+11. Name variables after type/domain name. `const fooBar = await this.fooBarRepository.findById(id)`, not `const bar = ...`.

@@ -1,7 +1,7 @@
 # Design principles
 
 1. Prefer the simplest solution with the fewest concepts.
-2. Never create an abstraction for a single use.
+2. Never create an abstraction for one or two uses. Never create thin wrappers: a method adding no logic beyond a null guard and one delegated call is inlined at each call site, not extracted.
 3. For update routes, prefer full replacement (PUT) over partial update (PATCH).
 4. For all mutating routes, send full object with all keys present; represent empty values explicitly (name: string | null), never by omission/optional key (name?: string | null | undefined). Avoid default values.
 5. Return semantically correct status codes with empty payloads; never fake success via 200 {success: true} — use 204.

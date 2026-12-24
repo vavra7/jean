@@ -9,7 +9,8 @@ import type {
 
 export class AiProviderRepository {
   public async create(data: AiProviderCreate): Promise<AiProvider> {
-    const doc = await AiProviderModel.create(data)
+    const { id, ...rest } = data
+    const doc = await AiProviderModel.create({ _id: id, ...rest })
     return this.toDomainObj(doc)
   }
 
@@ -53,7 +54,7 @@ export class AiProviderRepository {
       id: doc._id.toString(),
       name: doc.name,
       baseUrl: doc.baseUrl,
-      apiKey: doc.apiKey ?? null,
+      secretId: doc.secretId ? doc.secretId.toString() : null,
       modelId: doc.modelId
     }
   }

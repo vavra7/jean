@@ -5,7 +5,7 @@ Content-Type: application/json
 {
   "name": "LAN Qwen",
   "baseUrl": "http://192.168.0.171:8080/v1",
-  "apiKey": null,
+  "apiKey": "sk-1234",
   "modelId": "qwen4-35b-a3b-gsq-rco-iq3_xxs"
 }
 
@@ -22,7 +22,7 @@ Content-Type: application/json
 {
   "name": "LAN Qwen",
   "baseUrl": "http://192.168.0.171:8080/v1",
-  "apiKey": "sk-1234",
+  "secretId": "6b1babc6c642c19d208567e7",
   "modelId": "qwen4-35b-a3b-gsq-rco-iq3_xxs"
 }
 

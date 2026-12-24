@@ -4,7 +4,7 @@ export const aiProviderSchema = new Schema(
   {
     name: { type: String, required: true },
     baseUrl: { type: String, required: true },
-    apiKey: { type: String },
+    secretId: { type: Schema.Types.ObjectId, ref: "Secret" },
     modelId: { type: String, required: true }
   },
   { timestamps: true, collection: "aiProviders" }
