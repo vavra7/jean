@@ -30,5 +30,22 @@ export default defineConfig([
         }
       ]
     }
+  },
+  {
+    files: ["src/shared/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-imports": [
+        2,
+        {
+          patterns: [
+            {
+              group: ["@/routes/*", "@/routes"],
+              message:
+                "shared/ must not import from routes/ (routes import from shared/ only)."
+            }
+          ]
+        }
+      ]
+    }
   }
 ])

@@ -1,0 +1,17 @@
+import { createBrowserRouter, Navigate } from "react-router"
+
+import { RootLayout } from "@/shared/layouts/root"
+import { LandingPage } from "@/routes/landing/landing"
+import { SecretsPage } from "@/routes/secrets/secrets"
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <RootLayout />,
+    children: [
+      { index: true, element: <LandingPage /> },
+      { path: "secrets", element: <SecretsPage /> },
+      { path: "*", element: <Navigate to="/" replace /> }
+    ]
+  }
+])
