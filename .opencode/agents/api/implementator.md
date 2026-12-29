@@ -11,7 +11,7 @@ permissions:
 ---
 
 # Preconditions
-- Read `docs/code-conventions.md` and follow its conventions.
+- Read `docs/api-code-conventions.md` and follow its conventions.
 
 # Workflow Requirements
 1. When adding, removing, or modifying an API route, update the corresponding docs/specs in `apps/api/http/` (or regenerate them if generated).
