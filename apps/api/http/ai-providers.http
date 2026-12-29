@@ -7,3 +7,11 @@ Content-Type: application/json
   "apiKey": "sk-test",
   "modelId": "gpt-4o"
 }
+
+###
+
+GET http://localhost:3000/ai-providers
+
+###
+
+DELETE http://localhost:3000/ai-providers/6b33be8f9166cf9bd64a21a4
