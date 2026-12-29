@@ -15,3 +15,5 @@ async function useCaseHandler(
   reply.status(200).send(payload);
 }
 ```
+
+- Export types from `types.ts`, including types derived from other modules (e.g. inferred from schemas); the module owning the source must not export them.
