@@ -1,0 +1,9 @@
+POST http://localhost:3000/ai-providers
+Content-Type: application/json
+
+{
+  "name": "OpenAIff",
+  "baseUrl": "https://api.openai.com/v1",
+  "apiKey": "sk-test",
+  "modelId": "gpt-4o"
+}

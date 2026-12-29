@@ -1,5 +1,6 @@
 import "dotenv/config"
 import Fastify from "fastify"
+import { createAiProviderHandler } from "./features/create-ai-provider/handler.js"
 import { listSecretsHandler } from "./features/list-secrets/handler.js"
 import { connectDb } from "./shared/db.js"
 import { logger } from "./shared/logger.js"
@@ -7,6 +8,7 @@ import { logger } from "./shared/logger.js"
 const app = Fastify({ logger })
 
 app.get("/secrets", listSecretsHandler)
+app.post("/ai-providers", createAiProviderHandler)
 
 try {
   await connectDb()
