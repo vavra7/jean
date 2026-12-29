@@ -1,0 +1,8 @@
+### search
+POST http://localhost:3000/embeddings/search
+Content-Type: application/json
+
+{
+  "query": "gas receipt",
+  "limit": 5
+}

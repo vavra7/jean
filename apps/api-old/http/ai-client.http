@@ -1,0 +1,17 @@
+### chat (websocket)
+WS http://localhost:3000/ai-chat
+
+Client frame (sent per turn, full history):
+{
+  "type": "chat",
+  "providerId": "6b1babc6c642c19d208567e7",
+  "messages": [
+    { "role": "system", "content": "You are a helpful assistant" },
+    { "role": "user", "content": "Hello" }
+  ]
+}
+
+Server frames:
+{ "type": "token", "text": "Hello" }
+{ "type": "done" }
+{ "type": "error", "message": "AiProvider with id ... not found" }

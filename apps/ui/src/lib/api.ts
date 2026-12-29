@@ -71,3 +71,28 @@ export const ingestionApi = {
   downloadFileUrl,
   deleteFile,
 }
+
+export interface AiProviderDto {
+  id: string
+  name: string
+  kind: string
+  baseUrl: string
+  secretId: string
+  modelId: string
+}
+
+async function listAiProviders(): Promise<AiProviderDto[]> {
+  const response = await fetch(`${apiBase}/ai-providers`)
+  if (!response.ok) {
+    throw new Error(`Failed to fetch AI providers with status ${response.status}`)
+  }
+  return (await response.json()) as AiProviderDto[]
+}
+
+const aiChatSocketUrl = `${apiBase.replace(/^http/, "ws")}/ai-chat`
+
+export const aiApi = {
+  listAiProviders,
+}
+
+export { aiChatSocketUrl }

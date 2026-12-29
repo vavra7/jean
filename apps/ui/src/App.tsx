@@ -1,5 +1,6 @@
 import { NavLink, Outlet, RouterProvider, createBrowserRouter } from "react-router"
 import { cn } from "@/lib/utils"
+import { ChatPage } from "@/pages/chat"
 import { FilesPage } from "@/pages/files"
 import { IngestPage } from "@/pages/ingest"
 
@@ -30,6 +31,17 @@ function Layout() {
           >
             Files
           </NavLink>
+          <NavLink
+            to="/chat"
+            className={({ isActive }) =>
+              cn(
+                "font-medium underline-offset-4 hover:underline",
+                isActive ? "text-foreground underline" : "text-muted-foreground"
+              )
+            }
+          >
+            Chat
+          </NavLink>
         </nav>
       </header>
       <Outlet />
@@ -43,6 +55,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <IngestPage /> },
       { path: "/files", element: <FilesPage /> },
+      { path: "/chat", element: <ChatPage /> },
     ],
   },
 ])
