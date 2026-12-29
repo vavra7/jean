@@ -1,6 +1,6 @@
 ---
 description: Agent for creating, modifying, refactoring, or fixing code in apps/api following project conventions.
-mode: all
+mode: subagent
 permissions:
   - action: edit
     resource: "*"
