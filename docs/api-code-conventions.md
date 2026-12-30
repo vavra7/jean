@@ -1,6 +1,6 @@
 # API code conventions
 
-1. Do not use default values for env vars or user inputs (HTTP). Missing values must fail explicitly.
+1. Do not use default values for user inputs (HTTP).
 2. Build handlers with this signature; await the result into a variable, then send via chained `reply`:
 
 ```ts

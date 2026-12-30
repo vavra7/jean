@@ -16,7 +16,7 @@ Assess only the changed code in `apps/api` against the rules loaded in Precondit
 3. Read `docs/api-code-conventions.md`.
 
 ## Procedure
-1. Run `git diff -- apps/api` to get the changed code.
+1. Collect all changed code: `git diff -- apps/api` for tracked changes, plus read in full every file marked `??` by `git status --short -uall -- apps/api`.
 2. Assess each changed line only against the rules in the precondition docs.
 3. Return a single table of violations, sorted from most severe to least severe, with columns:
    - `#` — row number
