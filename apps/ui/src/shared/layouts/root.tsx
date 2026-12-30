@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from "react-router"
-import { Bot, Home, KeyRound } from "lucide-react"
+import { Bot, Home, KeyRound, MessageSquare } from "lucide-react"
 
 import {
   Sidebar,
@@ -66,6 +66,17 @@ export function RootLayout() {
                       <Link to="/ai-providers">
                         <Bot />
                         <span>AI Providers</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={pathname.startsWith("/chat")}
+                    >
+                      <Link to="/chat">
+                        <MessageSquare />
+                        <span>Chat</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

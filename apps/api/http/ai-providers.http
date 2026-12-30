@@ -3,10 +3,10 @@ Content-Type: application/json
 
 {
   "providerName": "Nvidia",
-  "modelName": "Qwen4 35b a3b",
+  "modelName": "Nemotron 3.5 Lighting 30b a3b",
   "baseUrl": "https://integrate.api.nvidia.com/v1",
   "apiKey": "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",
-  "modelId": "qwen/qwen4-35b-a3b"
+  "modelId": "nvidia/nemotron-3.5-lightning-30b-a3b"
 }
 
 ###
@@ -15,4 +15,4 @@ GET http://localhost:3000/ai-providers
 
 ###
 
-DELETE http://localhost:3000/ai-providers/6b3512a55cb931f096174890
+DELETE http://localhost:3000/ai-providers/6b35757db1095fd91c7d2341
