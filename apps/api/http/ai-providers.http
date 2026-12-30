@@ -15,4 +15,4 @@ GET http://localhost:3000/ai-providers
 
 ###
 
-DELETE http://localhost:3000/ai-providers/6b33be8f9166cf9bd64a21a4
+DELETE http://localhost:3000/ai-providers/6b33c29f149dfc7e6b9b4dc1
