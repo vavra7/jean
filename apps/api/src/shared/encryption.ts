@@ -4,16 +4,14 @@ import {
   createHash,
   randomBytes
 } from "crypto"
+import { config } from "./config.js"
 
 const ALGORITHM = "aes-256-gcm"
 const IV_LENGTH = 12
 const AUTH_TAG_LENGTH = 16
 
 function getKey(): Buffer {
-  const secret = process.env.SECRET_ENCRYPTION_KEY
-  if (!secret) {
-    throw new Error("SECRET_ENCRYPTION_KEY is not set")
-  }
+  const secret = config.secretEncryptionKey
   return createHash("sha256").update(secret).digest()
 }
 

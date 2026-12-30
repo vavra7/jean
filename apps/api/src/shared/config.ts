@@ -1,0 +1,24 @@
+import "dotenv/config"
+import { z } from "zod"
+
+const envSchema = z.object({
+  PORT: z.coerce.number().int().min(1).max(65535),
+  HOST: z.string().min(1),
+  UI_ORIGIN: z.url(),
+  MONGO_URL: z.string().min(1),
+  SECRET_ENCRYPTION_KEY: z.string().min(1)
+})
+
+const result = envSchema.safeParse(process.env)
+
+if (!result.success) {
+  throw new Error(z.prettifyError(result.error))
+}
+
+export const config = {
+  port: result.data.PORT,
+  host: result.data.HOST,
+  uiOrigin: result.data.UI_ORIGIN,
+  mongoUrl: result.data.MONGO_URL,
+  secretEncryptionKey: result.data.SECRET_ENCRYPTION_KEY
+}
