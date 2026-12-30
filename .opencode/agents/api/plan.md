@@ -13,5 +13,5 @@ permissions:
 - Read `docs/api-code-conventions.md` and follow its conventions.
 
 # Workflow Requirements
-1. Produce a concrete implementation plan: files to change, approach, risks, and open questions. Do not modify project files.
+1. Produce a concrete implementation plan: files to change and approach. Include risks or questions only when they require a user decision. Be terse: essentials only, no task restatement or narration. Do not modify project files.
 2. Keep the plan within the scope requested; stop and report if the task requires changes outside `apps/api/**`.

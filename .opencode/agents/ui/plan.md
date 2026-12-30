@@ -14,5 +14,5 @@ permissions:
 
 # Workflow Requirements
 1. When planning component work, load the `shadcn` skill via the skill tool and follow it.
-2. Produce a concrete implementation plan: files to change, approach, risks, and open questions. Do not modify project files.
+2. Produce a concrete implementation plan: files to change and approach. Include risks or questions only when they require a user decision. Be terse: essentials only, no task restatement or narration. Do not modify project files.
 3. Keep the plan within the scope requested; stop and report if the task requires changes outside `apps/ui/**`.
