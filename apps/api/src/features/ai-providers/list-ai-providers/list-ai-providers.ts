@@ -6,7 +6,8 @@ export async function listAiProviders(): Promise<AiProviderDto[]> {
   return aiProviders.map(aiProvider => {
     return {
       id: aiProvider._id.toString(),
-      name: aiProvider.name,
+      providerName: aiProvider.providerName,
+      modelName: aiProvider.modelName,
       baseUrl: aiProvider.baseUrl,
       modelId: aiProvider.modelId,
       createdAt: aiProvider.createdAt.toISOString(),

@@ -9,18 +9,20 @@ export async function createAiProvider(
 ): Promise<AiProviderDto> {
   const encrypted = encrypt(input.apiKey)
   const secret = await SecretModel.create({
-    name: `ai-provider:${input.name}`,
+    name: `ai-provider:${input.providerName}`,
     value: encrypted
   })
   const aiProvider = await AiProviderModel.create({
-    name: input.name,
+    providerName: input.providerName,
+    modelName: input.modelName,
     baseUrl: input.baseUrl,
     modelId: input.modelId,
     secretId: secret._id
   })
   return {
     id: aiProvider._id.toString(),
-    name: aiProvider.name,
+    providerName: aiProvider.providerName,
+    modelName: aiProvider.modelName,
     baseUrl: aiProvider.baseUrl,
     modelId: aiProvider.modelId,
     createdAt: aiProvider.createdAt.toISOString(),
