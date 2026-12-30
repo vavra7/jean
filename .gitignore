@@ -5,4 +5,5 @@ dist/
 .env.*
 .DS_Store
 !apps/api/.env.example
+!apps/ui/.env.example
 .opencode/*-key
