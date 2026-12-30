@@ -10,6 +10,7 @@ export async function listAiProviders(): Promise<AiProviderDto[]> {
       modelName: aiProvider.modelName,
       baseUrl: aiProvider.baseUrl,
       modelId: aiProvider.modelId,
+      secretId: aiProvider.secretId ? aiProvider.secretId.toString() : null,
       createdAt: aiProvider.createdAt.toISOString(),
       updatedAt: aiProvider.updatedAt.toISOString()
     }

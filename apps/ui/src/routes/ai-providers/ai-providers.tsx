@@ -25,10 +25,12 @@ export function AiProvidersPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead>ID</TableHead>
               <TableHead>Provider Name</TableHead>
               <TableHead>Model Name</TableHead>
               <TableHead>Base URL</TableHead>
               <TableHead>Model ID</TableHead>
+              <TableHead>Secret ID</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -41,7 +43,13 @@ export function AiProvidersPage() {
                   <Skeleton className="h-4 w-24" />
                 </TableCell>
                 <TableCell>
+                  <Skeleton className="h-4 w-24" />
+                </TableCell>
+                <TableCell>
                   <Skeleton className="h-4 w-32" />
+                </TableCell>
+                <TableCell>
+                  <Skeleton className="h-4 w-24" />
                 </TableCell>
                 <TableCell>
                   <Skeleton className="h-4 w-24" />
@@ -63,21 +71,27 @@ export function AiProvidersPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead>ID</TableHead>
               <TableHead>Provider Name</TableHead>
               <TableHead>Model Name</TableHead>
               <TableHead>Base URL</TableHead>
               <TableHead>Model ID</TableHead>
+              <TableHead>Secret ID</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {data.map(aiProvider => (
               <TableRow key={aiProvider.id}>
+                <TableCell className="font-medium">{aiProvider.id}</TableCell>
                 <TableCell className="font-medium">
                   {aiProvider.providerName}
                 </TableCell>
                 <TableCell>{aiProvider.modelName}</TableCell>
                 <TableCell>{aiProvider.baseUrl}</TableCell>
                 <TableCell>{aiProvider.modelId}</TableCell>
+                <TableCell className="font-mono">
+                  {aiProvider.secretId ?? "—"}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

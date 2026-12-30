@@ -4,7 +4,7 @@ export const createAiProviderSchema = z.object({
   providerName: z.string(),
   modelName: z.string(),
   baseUrl: z.string(),
-  apiKey: z.string(),
+  apiKey: z.string().nullable(),
   modelId: z.string()
 })
 

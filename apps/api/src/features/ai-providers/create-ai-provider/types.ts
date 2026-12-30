@@ -4,6 +4,7 @@ export type AiProviderDto = {
   modelName: string
   baseUrl: string
   modelId: string
+  secretId: string | null
   createdAt: string
   updatedAt: string
 }

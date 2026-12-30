@@ -29,6 +29,7 @@ export function SecretsPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead>ID</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Value</TableHead>
               <TableHead>Created</TableHead>
@@ -38,6 +39,9 @@ export function SecretsPage() {
           <TableBody>
             {[1, 2, 3].map(key => (
               <TableRow key={key}>
+                <TableCell>
+                  <Skeleton className="h-4 w-24" />
+                </TableCell>
                 <TableCell>
                   <Skeleton className="h-4 w-24" />
                 </TableCell>
@@ -67,6 +71,7 @@ export function SecretsPage() {
         <Table>
           <TableHeader>
             <TableRow>
+              <TableHead>ID</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Value</TableHead>
               <TableHead>Created</TableHead>
@@ -76,7 +81,8 @@ export function SecretsPage() {
           <TableBody>
             {data.map(secret => (
               <TableRow key={secret.id}>
-                <TableCell className="font-medium">{secret.name}</TableCell>
+                <TableCell className="font-medium">{secret.id}</TableCell>
+                <TableCell>{secret.name}</TableCell>
                 <TableCell className="font-mono">{secret.value}</TableCell>
                 <TableCell>{formatDate(secret.createdAt)}</TableCell>
                 <TableCell>{formatDate(secret.updatedAt)}</TableCell>
