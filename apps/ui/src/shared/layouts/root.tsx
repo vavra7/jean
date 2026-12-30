@@ -12,8 +12,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarProvider,
-  SidebarTrigger
+  SidebarProvider
 } from "@/shared/components/sidebar"
 import { TooltipProvider } from "@/shared/components/tooltip"
 
@@ -76,12 +75,6 @@ export function RootLayout() {
           </SidebarContent>
         </Sidebar>
         <SidebarInset>
-          <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
-            <SidebarTrigger />
-            <Link to="/" className="text-sm font-semibold tracking-tight">
-              Jean
-            </Link>
-          </header>
           <main className="flex-1 p-6">
             <Outlet />
           </main>
