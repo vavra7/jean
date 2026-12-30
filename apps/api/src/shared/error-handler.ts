@@ -1,10 +1,10 @@
-import type { FastifyInstance } from "fastify"
+import type { FastifyReply, FastifyRequest } from "fastify"
 
-export function registerErrorHandler(app: FastifyInstance): void {
-  app.setErrorHandler((error, _request, reply) => {
-    const { message, statusCode = 500 } = error as Error & {
-      statusCode?: number
-    }
-    reply.status(statusCode).send({ error: message })
-  })
+export function errorHandler(
+  error: Error & { statusCode?: number },
+  _request: FastifyRequest,
+  reply: FastifyReply
+): void {
+  const { message, statusCode = 500 } = error
+  reply.status(statusCode).send({ error: message })
 }
