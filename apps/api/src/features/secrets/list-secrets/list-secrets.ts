@@ -1,5 +1,5 @@
-import { decrypt } from "../../shared/encryption.js"
-import { SecretModel } from "../../shared/models/secret-model.js"
+import { decrypt } from "../../../shared/encryption.js"
+import { SecretModel } from "../../../shared/models/secret-model.js"
 import type { SecretDto } from "./types.js"
 
 export async function listSecrets(): Promise<SecretDto[]> {

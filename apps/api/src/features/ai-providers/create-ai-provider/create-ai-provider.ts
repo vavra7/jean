@@ -1,6 +1,6 @@
-import { encrypt } from "../../shared/encryption.js"
-import { AiProviderModel } from "../../shared/models/ai-provider-model.js"
-import { SecretModel } from "../../shared/models/secret-model.js"
+import { encrypt } from "../../../shared/encryption.js"
+import { AiProviderModel } from "../../../shared/models/ai-provider-model.js"
+import { SecretModel } from "../../../shared/models/secret-model.js"
 import type { AiProviderDto } from "./types.js"
 import type { CreateAiProviderInput } from "./validations.js"
 

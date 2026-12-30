@@ -1,5 +1,5 @@
-import { AiProviderModel } from "../../shared/models/ai-provider-model.js"
-import { SecretModel } from "../../shared/models/secret-model.js"
+import { AiProviderModel } from "../../../shared/models/ai-provider-model.js"
+import { SecretModel } from "../../../shared/models/secret-model.js"
 
 export async function deleteAiProvider(id: string): Promise<void> {
   const aiProvider = await AiProviderModel.findById(id)

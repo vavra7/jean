@@ -1,4 +1,4 @@
-import { AiProviderModel } from "../../shared/models/ai-provider-model.js"
+import { AiProviderModel } from "../../../shared/models/ai-provider-model.js"
 import type { AiProviderDto } from "./types.js"
 
 export async function listAiProviders(): Promise<AiProviderDto[]> {
