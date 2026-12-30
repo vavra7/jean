@@ -1,4 +1,4 @@
-# Vertical slice architecture
+# API vertical slice architecture
 
 1. All features (use cases) live in the `features/` folder, one subfolder per operation (e.g. `create-order`, `cancel-order`).
 2. Each slice folder is self-contained: handler, business logic, validation, types, tests. Adding a feature = adding a folder; deleting = deleting the folder.

@@ -11,6 +11,8 @@ permissions:
 ---
 
 # Preconditions
+- Read `docs/api-architecture.md` and follow it.
+- Read `docs/common-code-conventions.md` and follow its conventions.
 - Read `docs/api-code-conventions.md` and follow its conventions.
 
 # Workflow Requirements

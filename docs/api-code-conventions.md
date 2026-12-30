@@ -1,10 +1,7 @@
-# Code conventions
+# API code conventions
 
-- Do not add default values for env vars or user inputs (HTTP). Missing values must fail explicitly.
-- Prefer async/await over .then().catch().
-- Prefix unused parameters with `_` (e.g. `_param`).
-- Do not create unnecessary abstractions for trivial one-off values; inline them.
-- Build handlers with this signature; await the result into a variable, then send via chained `reply`:
+1. Do not use default values for env vars or user inputs (HTTP). Missing values must fail explicitly.
+2. Build handlers with this signature; await the result into a variable, then send via chained `reply`:
 
 ```ts
 async function useCaseHandler(
@@ -16,4 +13,5 @@ async function useCaseHandler(
 }
 ```
 
-- Export types from `types.ts`, including types derived from other modules (e.g. inferred from schemas); the module owning the source must not export them.
+3. Within a feature, export types from the feature's `types.ts`, including types derived from other modules (e.g. inferred from schemas); the module owning the source must not export them.
+4. Create the framework instance in the application entry module and perform all middleware and route registration there; keep middleware implementations outside the entry module, exported without taking or exporting the instance.

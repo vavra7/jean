@@ -1,4 +1,4 @@
-# Vertical slice architecture (UI)
+# UI vertical slice architecture
 
 1. All features (pages/screens) live in the `routes/` folder, one subfolder per page/route (e.g. `patient-list`, `patient-detail`, `book-appointment`). Folders are organization only; the route table is defined in code (`router.tsx`).
 2. Each route folder is self-contained: page component, hook (owns API calls), types; may colocate tests. Adding a page = adding a folder; deleting = deleting the folder.
