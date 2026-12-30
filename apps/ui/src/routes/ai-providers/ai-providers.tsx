@@ -25,7 +25,8 @@ export function AiProvidersPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
+              <TableHead>Provider Name</TableHead>
+              <TableHead>Model Name</TableHead>
               <TableHead>Base URL</TableHead>
               <TableHead>Model ID</TableHead>
             </TableRow>
@@ -33,6 +34,9 @@ export function AiProvidersPage() {
           <TableBody>
             {[1, 2, 3].map(key => (
               <TableRow key={key}>
+                <TableCell>
+                  <Skeleton className="h-4 w-24" />
+                </TableCell>
                 <TableCell>
                   <Skeleton className="h-4 w-24" />
                 </TableCell>
@@ -59,7 +63,8 @@ export function AiProvidersPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
+              <TableHead>Provider Name</TableHead>
+              <TableHead>Model Name</TableHead>
               <TableHead>Base URL</TableHead>
               <TableHead>Model ID</TableHead>
             </TableRow>
@@ -68,8 +73,9 @@ export function AiProvidersPage() {
             {data.map(aiProvider => (
               <TableRow key={aiProvider.id}>
                 <TableCell className="font-medium">
-                  {`${aiProvider.providerName} / ${aiProvider.modelName}`}
+                  {aiProvider.providerName}
                 </TableCell>
+                <TableCell>{aiProvider.modelName}</TableCell>
                 <TableCell>{aiProvider.baseUrl}</TableCell>
                 <TableCell>{aiProvider.modelId}</TableCell>
               </TableRow>
