@@ -1,5 +1,12 @@
 import { Link, Outlet, useLocation } from "react-router"
-import { Bot, HardDrive, Home, KeyRound, MessageSquare } from "lucide-react"
+import {
+  Bot,
+  FolderUp,
+  HardDrive,
+  Home,
+  KeyRound,
+  MessageSquare
+} from "lucide-react"
 
 import {
   Sidebar,
@@ -88,6 +95,17 @@ export function RootLayout() {
                       <Link to="/google-drive">
                         <HardDrive />
                         <span>Google Drive</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={pathname.startsWith("/ingestion")}
+                    >
+                      <Link to="/ingestion">
+                        <FolderUp />
+                        <span>Ingestion</span>
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
