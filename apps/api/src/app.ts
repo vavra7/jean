@@ -6,6 +6,9 @@ import { deleteAiProviderHandler } from "./features/ai-providers/delete-ai-provi
 import { getAiProviderHandler } from "./features/ai-providers/get-ai-provider/handler.js"
 import { listAiProvidersHandler } from "./features/ai-providers/list-ai-providers/handler.js"
 import { updateAiProviderHandler } from "./features/ai-providers/update-ai-provider/handler.js"
+import { getAuthUrlHandler } from "./features/google-drive/get-auth-url/handler.js"
+import { getDriveStatusHandler } from "./features/google-drive/get-status/handler.js"
+import { handleCallbackHandler } from "./features/google-drive/handle-callback/handler.js"
 import { createSecretHandler } from "./features/secrets/create-secret/handler.js"
 import { deleteSecretHandler } from "./features/secrets/delete-secret/handler.js"
 import { getSecretHandler } from "./features/secrets/get-secret/handler.js"
@@ -36,6 +39,9 @@ app.get("/ai-providers/:id", getAiProviderHandler)
 app.put("/ai-providers/:id", updateAiProviderHandler)
 app.delete("/ai-providers/:id", deleteAiProviderHandler)
 app.get("/ai/chat", { websocket: true }, chatHandler)
+app.get("/google-drive/auth-url", getAuthUrlHandler)
+app.post("/google-drive/auth-callback", handleCallbackHandler)
+app.get("/google-drive/status", getDriveStatusHandler)
 
 app.setErrorHandler(errorHandlerMiddleware)
 

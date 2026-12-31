@@ -1,0 +1,16 @@
+GET http://localhost:3000/google-drive/auth-url
+
+###
+
+POST http://localhost:3000/google-drive/auth-callback
+Content-Type: application/json
+
+{
+  "code": "your-auth-code"
+}
+
+###
+
+GET http://localhost:3000/google-drive/status
+
+###
