@@ -1,5 +1,5 @@
 import { useRef, useState } from "react"
-import type { FormEvent, KeyboardEvent } from "react"
+import type { KeyboardEvent, SubmitEvent } from "react"
 import { ArrowUpIcon, ChevronDownIcon, MessageSquareIcon } from "lucide-react"
 
 import { Alert, AlertDescription } from "@/shared/components/alert"
@@ -57,7 +57,7 @@ export function ChatPage() {
   const isStreaming = status === "streaming"
   const canSend = status === "ready" && selectedProviderId !== null
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = (event: SubmitEvent) => {
     event.preventDefault()
     if (!canSend) return
     send(text)

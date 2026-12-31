@@ -51,7 +51,7 @@ export function useChatSocket() {
 
     socket.onmessage = event => {
       if (!isCurrent()) return
-      const frame = JSON.parse(event.data as string) as OutboundFrame
+      const frame: OutboundFrame = JSON.parse(event.data)
       switch (frame.type) {
         case "token":
           setMessages(prev => {

@@ -31,6 +31,8 @@ const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_WIDTH_ICON = "3rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
+type CSSVars = React.CSSProperties & Record<`--${string}`, string | number>
+
 type SidebarContextProps = {
   state: "expanded" | "collapsed"
   open: boolean
@@ -125,17 +127,17 @@ function SidebarProvider({
     [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
   )
 
+  const wrapperStyle: CSSVars = {
+    "--sidebar-width": SIDEBAR_WIDTH,
+    "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
+    ...style
+  }
+
   return (
     <SidebarContext.Provider value={contextValue}>
       <div
         data-slot="sidebar-wrapper"
-        style={
-          {
-            "--sidebar-width": SIDEBAR_WIDTH,
-            "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
-            ...style
-          } as React.CSSProperties
-        }
+        style={wrapperStyle}
         className={cn(
           "group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar",
           className
@@ -179,6 +181,9 @@ function Sidebar({
   }
 
   if (isMobile) {
+    const mobileStyle: CSSVars = {
+      "--sidebar-width": SIDEBAR_WIDTH_MOBILE
+    }
     return (
       <Sheet open={openMobile} onOpenChange={setOpenMobile} {...props}>
         <SheetContent
@@ -187,11 +192,7 @@ function Sidebar({
           data-slot="sidebar"
           data-mobile="true"
           className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
-          style={
-            {
-              "--sidebar-width": SIDEBAR_WIDTH_MOBILE
-            } as React.CSSProperties
-          }
+          style={mobileStyle}
           side={side}
         >
           <SheetHeader className="sr-only">
@@ -592,6 +593,10 @@ function SidebarMenuSkeleton({
     return `${Math.floor(Math.random() * 40) + 50}%`
   })
 
+  const skeletonStyle: CSSVars = {
+    "--skeleton-width": width
+  }
+
   return (
     <div
       data-slot="sidebar-menu-skeleton"
@@ -608,11 +613,7 @@ function SidebarMenuSkeleton({
       <Skeleton
         className="h-4 max-w-(--skeleton-width) flex-1"
         data-sidebar="menu-skeleton-text"
-        style={
-          {
-            "--skeleton-width": width
-          } as React.CSSProperties
-        }
+        style={skeletonStyle}
       />
     </div>
   )

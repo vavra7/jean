@@ -1,7 +1,7 @@
 import { config } from "@/shared/lib/config"
-import type { AiProviderDto } from "./types"
+import type { AiProvider } from "./types"
 
-export async function fetchAiProviders(): Promise<AiProviderDto[]> {
+export async function fetchAiProviders(): Promise<AiProvider[]> {
   const response = await fetch(`${config.apiUrl}/ai-providers`)
   if (!response.ok) {
     throw new Error("Failed to fetch AI providers")
