@@ -1,7 +1,7 @@
 # API vertical slice architecture
 
 1. All features (use cases) live in the `features/` folder, grouped one subfolder per domain; each domain contains one subfolder per feature (e.g. `orders/create-order`, `orders/cancel-order`).
-2. Each slice folder is self-contained: handler, business logic, validation, types, tests. Adding a feature = adding a feature folder inside its domain (create the domain folder if new); deleting = deleting the folder.
+2. Each slice folder is self-contained: it holds the handler, the use case file, and the supporting files it needs (validation, types; may colocate tests). Adding a feature = adding a folder inside its domain (create domain if new); deleting = removing the folder.
 
 ```text
 src/

@@ -17,7 +17,8 @@ permissions:
 
 # Workflow Requirements
 1. When adding, removing, or modifying an API route, update the corresponding docs/specs in `apps/api/http/` (or regenerate them if generated).
-2. Before finishing, run from `apps/api/`:
+2. When a change touches the shared folder, check all usage sites of the affected functionality and verify correctness at each site.
+3. Before finishing, run from `apps/api/`:
    - `npm run lint`
    - `npm run typecheck`
-3. Fix all issues in code you touched. If a failure is pre-existing outside `apps/api/**` or caused by environment/tooling, stop and report it instead of broadening scope.
+4. Fix all issues in code you touched. If a failure is pre-existing outside `apps/api/**` or caused by environment/tooling, stop and report it instead of broadening scope.

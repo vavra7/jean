@@ -17,7 +17,8 @@ permissions:
 
 # Workflow Requirements
 1. When touching components (creating/updating), load the `shadcn` skill via the skill tool and follow it.
-2. Before finishing, run from `apps/ui/`:
+2. When a change touches the shared folder, check all usage sites of the affected functionality and verify correctness at each site.
+3. Before finishing, run from `apps/ui/`:
    - `npm run lint`
    - `npm run typecheck`
-3. Fix all issues in code you touched. If a failure is pre-existing outside `apps/ui/**` or caused by environment/tooling, stop and report it instead of broadening scope.
+4. Fix all issues in code you touched. If a failure is pre-existing outside `apps/ui/**` or caused by environment/tooling, stop and report it instead of broadening scope.
