@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@fastify/cors": "^11.4.3",
+    "@fastify/multipart": "^9.4.0",
     "@fastify/websocket": "^11.3.8",
     "@langchain/core": "^1.5.7",
     "@langchain/openai": "^1.9.1",

@@ -1,3 +1,4 @@
+import multipartPlugin from "@fastify/multipart"
 import websocketPlugin from "@fastify/websocket"
 import Fastify from "fastify"
 import { chatHandler } from "./features/ai/chat/handler.js"
@@ -9,6 +10,7 @@ import { updateAiProviderHandler } from "./features/ai-providers/update-ai-provi
 import { getAuthUrlHandler } from "./features/google-drive/get-auth-url/handler.js"
 import { getDriveStatusHandler } from "./features/google-drive/get-status/handler.js"
 import { handleCallbackHandler } from "./features/google-drive/handle-callback/handler.js"
+import { ingestHandler } from "./features/ingestion/ingest/handler.js"
 import { createSecretHandler } from "./features/secrets/create-secret/handler.js"
 import { deleteSecretHandler } from "./features/secrets/delete-secret/handler.js"
 import { getSecretHandler } from "./features/secrets/get-secret/handler.js"
@@ -26,6 +28,7 @@ import { errorHandlerMiddleware } from "./shared/middlewares/error-handler-middl
 const app = Fastify({ logger })
 
 await app.register(corsMiddleware, corsMiddlewareOptions)
+await app.register(multipartPlugin)
 await app.register(websocketPlugin)
 
 app.post("/secrets", createSecretHandler)
@@ -42,6 +45,7 @@ app.get("/ai/chat", { websocket: true }, chatHandler)
 app.get("/google-drive/auth-url", getAuthUrlHandler)
 app.post("/google-drive/auth-callback", handleCallbackHandler)
 app.get("/google-drive/status", getDriveStatusHandler)
+app.post("/ingestion", ingestHandler)
 
 app.setErrorHandler(errorHandlerMiddleware)
 

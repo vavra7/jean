@@ -1,0 +1,9 @@
+POST http://localhost:3000/ingestion
+Content-Type: multipart/form-data; boundary=----ingestionBoundary
+
+------ingestionBoundary
+Content-Disposition: form-data; name="file"; filename="example.txt"
+Content-Type: text/plain
+
+hello
+------ingestionBoundary--
