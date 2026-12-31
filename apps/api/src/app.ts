@@ -3,26 +3,41 @@ import Fastify from "fastify"
 import { chatHandler } from "./features/ai/chat/handler.js"
 import { createAiProviderHandler } from "./features/ai-providers/create-ai-provider/handler.js"
 import { deleteAiProviderHandler } from "./features/ai-providers/delete-ai-provider/handler.js"
+import { getAiProviderHandler } from "./features/ai-providers/get-ai-provider/handler.js"
 import { listAiProvidersHandler } from "./features/ai-providers/list-ai-providers/handler.js"
+import { updateAiProviderHandler } from "./features/ai-providers/update-ai-provider/handler.js"
+import { createSecretHandler } from "./features/secrets/create-secret/handler.js"
+import { deleteSecretHandler } from "./features/secrets/delete-secret/handler.js"
+import { getSecretHandler } from "./features/secrets/get-secret/handler.js"
 import { listSecretsHandler } from "./features/secrets/list-secrets/handler.js"
+import { updateSecretHandler } from "./features/secrets/update-secret/handler.js"
 import { config } from "./shared/config.js"
-import { corsOptions, corsPlugin } from "./shared/cors.js"
 import { connectDb } from "./shared/db.js"
-import { errorHandler } from "./shared/error-handler.js"
 import { logger } from "./shared/logger.js"
+import {
+  corsMiddleware,
+  corsMiddlewareOptions
+} from "./shared/middlewares/cors-middleware.js"
+import { errorHandlerMiddleware } from "./shared/middlewares/error-handler-middleware.js"
 
 const app = Fastify({ logger })
 
-await app.register(corsPlugin, corsOptions)
+await app.register(corsMiddleware, corsMiddlewareOptions)
 await app.register(websocketPlugin)
 
+app.post("/secrets", createSecretHandler)
 app.get("/secrets", listSecretsHandler)
+app.get("/secrets/:id", getSecretHandler)
+app.put("/secrets/:id", updateSecretHandler)
+app.delete("/secrets/:id", deleteSecretHandler)
 app.post("/ai-providers", createAiProviderHandler)
 app.get("/ai-providers", listAiProvidersHandler)
+app.get("/ai-providers/:id", getAiProviderHandler)
+app.put("/ai-providers/:id", updateAiProviderHandler)
 app.delete("/ai-providers/:id", deleteAiProviderHandler)
 app.get("/ai/chat", { websocket: true }, chatHandler)
 
-app.setErrorHandler(errorHandler)
+app.setErrorHandler(errorHandlerMiddleware)
 
 try {
   await connectDb()

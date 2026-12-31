@@ -1,16 +1,16 @@
-import { decrypt } from "../../../shared/encryption.js"
 import { SecretModel } from "../../../shared/models/secret-model.js"
-import type { SecretDto } from "./types.js"
+import { decrypt } from "../../../shared/utils/secret-encryption.js"
+import { maskSecret } from "../../../shared/utils/secret-mask.js"
+import type { Secret } from "./types.js"
 
-export async function listSecrets(): Promise<SecretDto[]> {
+export async function listSecrets(): Promise<Secret[]> {
   const secrets = await SecretModel.find().sort({ createdAt: 1 })
   return secrets.map(secret => {
     const value = decrypt(secret.value)
-    const mask = value.length > 4 ? "*".repeat(4) + value.slice(-4) : "*"
     return {
       id: secret._id.toString(),
       name: secret.name,
-      value: mask,
+      value: maskSecret(value),
       createdAt: secret.createdAt.toISOString(),
       updatedAt: secret.updatedAt.toISOString()
     }

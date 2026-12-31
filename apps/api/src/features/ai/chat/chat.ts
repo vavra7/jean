@@ -1,7 +1,7 @@
 import { ChatOpenAI } from "@langchain/openai"
-import { decrypt } from "../../../shared/encryption.js"
 import { AiProviderModel } from "../../../shared/models/ai-provider-model.js"
 import { SecretModel } from "../../../shared/models/secret-model.js"
+import { decrypt } from "../../../shared/utils/secret-encryption.js"
 import type { ChatMessages } from "./types.js"
 
 export function createChatSession(): {

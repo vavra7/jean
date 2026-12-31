@@ -1,4 +1,4 @@
-export type AiProviderDto = {
+export type AiProvider = {
   id: string
   providerName: string
   modelName: string

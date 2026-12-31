@@ -1,7 +1,7 @@
 import { AiProviderModel } from "../../../shared/models/ai-provider-model.js"
-import type { AiProviderDto } from "./types.js"
+import type { AiProvider } from "./types.js"
 
-export async function listAiProviders(): Promise<AiProviderDto[]> {
+export async function listAiProviders(): Promise<AiProvider[]> {
   const aiProviders = await AiProviderModel.find().sort({ createdAt: 1 })
   return aiProviders.map(aiProvider => {
     return {

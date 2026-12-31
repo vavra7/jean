@@ -1,4 +1,4 @@
-export type SecretDto = {
+export type Secret = {
   id: string
   name: string
   value: string

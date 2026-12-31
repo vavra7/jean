@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify"
 
-export function errorHandler(
+export function errorHandlerMiddleware(
   error: Error & { statusCode?: number },
   _request: FastifyRequest,
   reply: FastifyReply
